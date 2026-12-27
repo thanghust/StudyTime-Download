@@ -291,10 +291,18 @@
     .card p { margin: 0; font-size: 14px; color: var(--muted); }
 
     /* Screenshots */
-    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .shot { background: #fff; border-radius: 18px; padding: 10px; border: 1px solid var(--border); text-align: center; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .shot { background: #fff; border-radius: 18px; padding: 10px; border: 1px solid var(--border); text-align: center; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .shot:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,.1); }
     .shot img { width: 100%; border-radius: 12px; display: block; border: 1px solid #e2e8f0; }
-    .shot span { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #334155; }
+    .shot span { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 700; color: #334155; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,.88);
+      display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .lightbox-cap { color: #e2e8f0; text-align: center; margin-top: 12px; font-weight: 700; font-size: 15px; }
 
     /* Install Tabs */
     .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
@@ -476,27 +484,43 @@
     <div class="section-head">
       <div class="tag">HÌNH ẢNH THỰC TẾ</div>
       <h2>Giao diện thân thiện, sắc nét trên mọi màn hình</h2>
+      <p>Bấm vào từng ảnh để phóng to xem chi tiết giao diện cho bé và Góc Phụ Huynh.</p>
     </div>
     <div class="shots">
-      <div class="shot">
+      <div class="shot" onclick="openLightbox('assets/raw_tablet_home.png', 'Màn hình chính StudyTime & Tích Sao')">
         <img src="assets/raw_tablet_home.png" alt="Màn hình chính StudyTime" />
         <span>Bảng điều khiển & Tích Sao</span>
       </div>
-      <div class="shot">
+      <div class="shot" onclick="openLightbox('assets/raw_parent_settings.png', 'Góc Phụ Huynh: Chọn Lớp 1–5, Môn học, Giờ chơi & Tắt hẳn')">
+        <img src="assets/raw_parent_settings.png" alt="Góc Phụ Huynh cài đặt Lớp và Giờ chơi" />
+        <span>Góc Phụ Huynh: Lớp, Môn & Giờ chơi</span>
+      </div>
+      <div class="shot" onclick="openLightbox('assets/raw_parent_qr.png', 'Góc Phụ Huynh: Câu hỏi riêng & Quét mã QR từ Điện thoại')">
+        <img src="assets/raw_parent_qr.png" alt="Góc Phụ Huynh quét mã QR gửi câu hỏi" />
+        <span>Góc Phụ Huynh: Quét QR gửi đề Wi-Fi</span>
+      </div>
+      <div class="shot" onclick="openLightbox('assets/probe_40s.png', 'Màn hình khóa bài tập, Gợi ý 15s & Nút Tắt hẳn')">
         <img src="assets/probe_40s.png" alt="Bài tập & Gợi ý chống bấm bừa" />
         <span>Bài tập, Gợi ý 15s & Nút Tắt hẳn</span>
       </div>
-      <div class="shot">
+      <div class="shot" onclick="openLightbox('assets/step_success_star.png', 'Giải đúng nhận +1 Sao thưởng & Mở khóa')">
         <img src="assets/step_success_star.png" alt="Chúc mừng cộng Sao" />
         <span>Giải đúng nhận Sao & Mở khóa</span>
       </div>
-      <div class="shot">
+      <div class="shot" onclick="openLightbox('assets/raw_tablet_bedtime.png', 'Chế độ Giờ đi ngủ ban đêm dịu mắt')">
         <img src="assets/raw_tablet_bedtime.png" alt="Chế độ Giờ đi ngủ" />
         <span>Chế độ Giờ đi ngủ ban đêm</span>
       </div>
     </div>
   </div>
 </section>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <div>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+</div>
 
 <!-- INSTALL GUIDE -->
 <section id="cai-dat" style="background:#fff;border-top:1px solid var(--border);">
@@ -1395,6 +1419,15 @@
     btn.classList.add("active");
     document.getElementById("tab-phone").style.display = tab === "phone" ? "grid" : "none";
     document.getElementById("tab-tv").style.display = tab === "tv" ? "grid" : "none";
+  }
+
+  function openLightbox(src, cap) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox-cap").textContent = cap;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
   }
 
   // Init on Tab 1 (Flow)
