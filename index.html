@@ -20,6 +20,7 @@
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,12 +29,12 @@
       line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
     /* Nav */
     nav {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -47,20 +48,24 @@
     .nav-links a:hover { color: var(--primary); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
       border: none; cursor: pointer; transition: transform .15s, filter .15s;
     }
     .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.28); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.25); }
     .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
     .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
     .btn-light { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
 
     /* Hero */
     .hero {
       background: linear-gradient(150deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
       color: #fff;
-      padding: 64px 0 72px;
+      padding: 60px 0 68px;
     }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
     .badge {
@@ -68,10 +73,10 @@
       background: #fef3c7; color: #92400e; font-weight: 800; font-size: 12px; letter-spacing: .3px;
       margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 0 16px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 16px; }
     .hero p.lead { font-size: 17px; color: #dbeafe; margin: 0 0 26px; max-width: 580px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #bfdbfe; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #bfdbfe; }
     .hero-meta span { background: rgba(255,255,255,.1); padding: 5px 12px; border-radius: 999px; }
     .hero-video-card {
       background: #0b1120; border: 2px solid rgba(147,197,253,.35);
@@ -81,73 +86,199 @@
     .video-caption { text-align: center; font-size: 13px; color: #93c5fd; margin-top: 10px; font-weight: 600; }
 
     /* Sections */
-    section { padding: 64px 0; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    section { padding: 60px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
     .section-head .tag {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       background: #dbeafe; color: #1d4ed8; font-weight: 800; font-size: 12px; margin-bottom: 10px;
     }
     .section-head h2 { font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; }
-    .section-head p { color: var(--muted); margin: 0; font-size: 16px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15.5px; }
 
-    /* Interactive Demo Simulator */
-    .sim-wrap {
-      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: start;
+    /* Interactive Demo Suite */
+    .demo-nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 24px;
     }
-    .sim-controls, .sim-device {
-      background: var(--card); border-radius: 22px; padding: 24px;
+    .demo-tab {
+      padding: 10px 16px; border-radius: 14px; border: 2px solid #cbd5e1;
+      background: #fff; color: #334155; font-weight: 700; font-size: 13.5px;
+      cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .demo-tab:hover { border-color: #93c5fd; color: #1d4ed8; }
+    .demo-tab.active {
+      background: #1d4ed8; color: #fff; border-color: #1d4ed8;
+      box-shadow: 0 8px 18px rgba(29,78,216,.24);
+    }
+
+    .sim-wrap {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 24px; align-items: start;
+    }
+    .sim-controls {
+      background: var(--card); border-radius: 22px; padding: 22px;
       border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,.06);
     }
-    .sim-controls h3 { margin: 0 0 12px; font-size: 19px; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+    .sim-controls h3 { margin: 0 0 8px; font-size: 18px; }
+    .sim-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+    .ctrl-label { font-weight: 700; font-size: 13px; color: #334155; margin: 12px 0 6px; display: block; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .chip {
-      padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; color: #334155;
+      padding: 7px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer; color: #334155;
+      transition: all .12s;
     }
     .chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .chip:hover:not(.active) { border-color: #60a5fa; }
+
+    .sim-status-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+      padding: 12px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 700; color: #334155;
+    }
+    .sim-status-bar span {
+      background: #fff; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Device Bezel */
     .sim-device {
-      background: #0f172a; padding: 18px; border: 3px solid #334155;
+      background: #0f172a; padding: 16px; border-radius: 26px;
+      border: 3px solid #334155; box-shadow: 0 18px 42px rgba(15,23,42,.22);
+      position: relative; transition: all .25s;
     }
+    .sim-device.tv-mode {
+      border-color: #eab308;
+      box-shadow: 0 0 0 4px rgba(234,179,8,.2), 0 18px 44px rgba(15,23,42,.3);
+    }
+    .device-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      color: #94a3b8; font-size: 12px; font-weight: 700; padding: 0 6px 10px;
+    }
+    .device-dots { display: flex; gap: 6px; align-items: center; }
+    .device-dot { width: 8px; height: 8px; border-radius: 999px; background: #475569; }
+    .device-dot.live { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .sim-screen {
-      background: #fff; border-radius: 18px; padding: 20px; min-height: 430px;
+      background: #fff; border-radius: 18px; padding: 18px; min-height: 470px;
       display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
     }
+    .sim-screen.dark-bg { background: linear-gradient(160deg, #0b1120, #1e1b4b); color: #fff; }
+    .sim-screen.eye-bg { background: linear-gradient(160deg, #064e3b, #047857); color: #fff; }
+    .sim-screen.play-bg { background: linear-gradient(160deg, #1e293b, #0f172a); color: #fff; }
+
+    /* Android Nav Bar at bottom of bezel */
+    .device-navbar {
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 10px 16px 2px; color: #94a3b8;
+    }
+    .nav-btn-mock {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      color: #e2e8f0; border-radius: 8px; padding: 5px 14px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: background .15s;
+    }
+    .nav-btn-mock:hover { background: rgba(239,68,68,.28); border-color: #f87171; color: #fff; }
+
+    /* Toast inside screen */
+    .screen-toast {
+      position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 20;
+      background: rgba(15,23,42,.95); color: #fef08a; border: 1.5px solid #facc15;
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      animation: fadeSlide .2s ease;
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Quiz UI */
     .sim-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .sim-badge { background: #dbeafe; color: #1d4ed8; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; }
-    .sim-btn-stop { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .sim-btn-extra { background: #dcfce7; color: #15803d; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .sim-badge { background: #dbeafe; color: #1d4ed8; padding: 5px 11px; border-radius: 10px; font-weight: 700; font-size: 12.5px; }
+    .sim-btn-stop { background: #dc2626; color: #fff; border: none; border-radius: 9px; padding: 6px 11px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .sim-btn-extra { background: #dcfce7; color: #15803d; border: none; border-radius: 9px; padding: 6px 10px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .progress-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width .3s; }
     .sim-prompt {
       background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px;
-      padding: 20px 14px; text-align: center; font-size: 24px; font-weight: 800; margin: 14px 0 10px;
+      padding: 16px 14px; text-align: center; font-size: 21px; font-weight: 800; margin: 10px 0 8px;
+      color: #0f172a;
     }
     .sim-feedback {
-      border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; text-align: center;
-      margin-bottom: 10px; display: none;
+      border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; text-align: center;
+      margin-bottom: 8px; display: none;
     }
     .sim-feedback.err { display: block; background: #fee2e2; color: #b91c1c; }
-    .sim-feedback.hint { display: block; background: #fef3c7; color: #b45309; }
+    .sim-feedback.hint { display: block; background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; }
+    .sim-feedback.ok { display: block; background: #dcfce7; color: #15803d; }
     .sim-input-box {
-      background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px;
-      padding: 12px; text-align: center; font-size: 24px; font-weight: 800; color: #1e40af; margin-bottom: 10px;
+      background: #eff6ff; border: 2px solid #93c5fd; border-radius: 13px;
+      padding: 10px; text-align: center; font-size: 22px; font-weight: 800; color: #1e40af; margin-bottom: 8px;
     }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .key {
-      padding: 13px 6px; border-radius: 12px; border: none; font-size: 18px; font-weight: 800;
-      background: #e2e8f0; color: #0f172a; cursor: pointer;
+      padding: 12px 6px; border-radius: 11px; border: 2px solid transparent; font-size: 17px; font-weight: 800;
+      background: #e2e8f0; color: #0f172a; cursor: pointer; transition: all .12s;
     }
+    .key:hover { background: #cbd5e1; }
     .key:active { transform: scale(0.97); }
     .key.del { background: #fee2e2; color: #b91c1c; }
     .key.submit { background: #16a34a; color: #fff; }
-    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tv-mode .key:hover, .tv-mode .key.tv-focus, .tv-mode .choice-btn:hover, .tv-mode .choice-btn.tv-focus {
+      border-color: #eab308 !important;
+      box-shadow: 0 0 0 3px rgba(234,179,8,.45);
+      transform: scale(1.03);
+    }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .choice-btn {
-      padding: 15px 10px; border-radius: 14px; border: 2px solid #93c5fd;
-      background: #eff6ff; color: #0f172a; font-size: 16px; font-weight: 700; cursor: pointer;
+      padding: 14px 10px; border-radius: 13px; border: 2px solid #93c5fd;
+      background: #eff6ff; color: #0f172a; font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: all .12s;
     }
     .choice-btn:hover { background: #dbeafe; }
 
+    /* Warning Banner overlay inside Play Screen */
+    .warn-banner {
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      color: #fff; padding: 10px 14px; border-radius: 12px;
+      font-weight: 800; font-size: 13.5px; text-align: center;
+      box-shadow: 0 8px 20px rgba(220,38,38,.45);
+      animation: pulseWarn 1s infinite;
+    }
+    @keyframes pulseWarn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+    /* Mini Inputs for Parent QR / Bulk Paste */
+    .sim-textarea {
+      width: 100%; min-height: 82px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      padding: 10px; font-family: inherit; font-size: 13px; resize: vertical;
+    }
+    .pack-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;
+      margin-bottom: 8px; font-size: 13px;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;
+      margin-bottom: 8px; font-size: 13.5px; font-weight: 600;
+    }
+    .switch {
+      width: 44px; height: 24px; border-radius: 999px; background: #cbd5e1;
+      position: relative; cursor: pointer; border: none; transition: background .2s;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 999px; background: #fff; transition: transform .2s;
+    }
+    .switch.on { background: #16a34a; }
+    .switch.on::after { transform: translateX(20px); }
+
+    /* QR Box */
+    .qr-mock {
+      width: 124px; height: 124px; margin: 8px auto; padding: 8px;
+      background: #fff; border: 2px solid #1d4ed8; border-radius: 14px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+    }
+    .qr-c { background: #0f172a; border-radius: 1px; }
+    .qr-w { background: transparent; }
+
     /* Feature cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card {
       background: var(--card); border-radius: 20px; padding: 22px;
       border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15,23,42,.04);
@@ -191,7 +322,7 @@
     footer { text-align: center; padding: 28px 16px 40px; color: #64748b; font-size: 13px; }
 
     @media (max-width: 900px) {
-      .hero-grid, .sim-wrap, .grid-3, .shots, .step-list, .grid-2 { grid-template-columns: 1fr; }
+      .hero-grid, .sim-wrap, .grid-3, .step-list { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .shots { grid-template-columns: repeat(2, 1fr); }
     }
@@ -206,7 +337,7 @@
       <span>StudyTime</span>
     </a>
     <div class="nav-links">
-      <a href="#demo-thu">Chơi thử trực tiếp</a>
+      <a href="#demo-thu">Dùng thử chi tiết</a>
       <a href="#tinh-nang">Tính năng & Ưu điểm</a>
       <a href="#hinh-anh">Ảnh thực tế</a>
       <a href="#cai-dat">Hướng dẫn cài đặt</a>
@@ -227,8 +358,11 @@
         <a class="btn btn-primary" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime-v1.2.0.apk">
           ⬇️ Tải StudyTime v1.2.0 (APK)
         </a>
+        <a class="btn btn-outline" href="#demo-thu">
+          🎮 Dùng thử chi tiết trên web
+        </a>
         <a class="btn btn-outline" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime_HuongDanSuDung.pdf">
-          📖 Tải Sổ tay Hướng dẫn (PDF)
+          📖 Sổ tay PDF (8 trang)
         </a>
       </div>
       <div class="hero-meta">
@@ -243,49 +377,50 @@
         <source src="assets/StudyTime_Demo.mp4" type="video/mp4" />
         Trình duyệt của bạn không hỗ trợ phát video MP4.
       </video>
-      <div class="video-caption">▶ Xem video Demo thực tế: Cảnh báo 10s → Nhập sai gợi ý 15s → Nhập đúng +1 Sao</div>
+      <div class="video-caption">▶ Video Demo thực tế: Cảnh báo 10s → Sai gợi ý 15s → Đúng +1 Sao</div>
     </div>
   </div>
 </header>
 
-<!-- INTERACTIVE LIVE SIMULATOR -->
+<!-- INTERACTIVE LIVE SIMULATOR SUITE -->
 <section id="demo-thu">
   <div class="container">
     <div class="section-head">
-      <div class="tag">TRẢI NGHIỆM TRỰC TIẾP NGAY TRÊN WEB</div>
-      <h2>Bấm chơi thử màn hình khóa StudyTime</h2>
-      <p>Chọn lớp và môn học bên trái, rồi thử nhập <strong>sai 2 lần</strong> (xem cơ chế Gợi ý + khóa 15s chống bấm bừa), nhập <strong>đúng</strong> (cộng Sao) hoặc bấm nút đỏ <strong>Tắt hẳn (PIN: 1234)</strong>!</p>
+      <div class="tag">MÔ PHỎNG TƯƠNG TÁC ĐẦY ĐỦ 5 CHỨC NĂNG</div>
+      <h2>Dùng thử chi tiết StudyTime ngay trên trình duyệt</h2>
+      <p>Bấm chọn từng chức năng bên dưới để trải nghiệm y hệt lúc cài thật trên <strong>Điện thoại, Tablet và Android TV</strong> (PIN phụ huynh thử nghiệm: <code>1234</code>).</p>
+    </div>
+
+    <!-- 5 Scenario Tabs -->
+    <div class="demo-nav" id="demo-nav">
+      <button class="demo-tab active" data-tab="flow">⏱️ 1. Đếm giờ → Cảnh báo → Khóa</button>
+      <button class="demo-tab" data-tab="quiz">🧠 2. Giải bài & Chống bấm bừa</button>
+      <button class="demo-tab" data-tab="health">👁️ 3. Nghỉ mắt 20-20-20 & Giờ ngủ</button>
+      <button class="demo-tab" data-tab="parent">📱 4. Thêm câu hỏi & Quét QR Wi-Fi</button>
+      <button class="demo-tab" data-tab="rewards">⭐ 5. Tích Sao & Whitelist học tập</button>
     </div>
 
     <div class="sim-wrap">
-      <div class="sim-controls">
-        <h3>⚙️ Tùy chỉnh thử nghiệm</h3>
-        <div style="font-weight:700;font-size:14px;color:#334155;">Chọn Lớp Tiểu học:</div>
-        <div class="chip-group" id="grade-chips">
-          <button class="chip" data-grade="1">Lớp 1</button>
-          <button class="chip" data-grade="2">Lớp 2</button>
-          <button class="chip active" data-grade="3">Lớp 3</button>
-          <button class="chip" data-grade="4">Lớp 4</button>
-          <button class="chip" data-grade="5">Lớp 5</button>
+      <!-- LEFT CONTROL PANEL (changes per tab) -->
+      <div class="sim-controls" id="sim-controls"></div>
+
+      <!-- RIGHT DEVICE SIMULATOR -->
+      <div class="sim-device" id="sim-device">
+        <div class="device-topbar">
+          <div class="device-dots">
+            <span class="device-dot live"></span>
+            <span id="device-mode-label">📱 Chế độ Tablet / Điện thoại</span>
+          </div>
+          <span id="device-clock">StudyTime v1.2.0 • Lượt 1</span>
         </div>
 
-        <div style="font-weight:700;font-size:14px;color:#334155;">Chọn Môn học:</div>
-        <div class="chip-group" id="subject-chips">
-          <button class="chip active" data-subject="MATH">Toán (Bàn phím số)</button>
-          <button class="chip" data-subject="ENGLISH">Tiếng Anh</button>
-          <button class="chip" data-subject="GENERAL">Tiếng Việt & Khoa học</button>
-        </div>
-
-        <button class="btn btn-primary" style="width:100%;" onclick="loadNewQuestion()">🔄 Đổi câu hỏi khác</button>
-
-        <div style="margin-top:18px;padding:14px;border-radius:14px;background:#fef3c7;color:#92400e;font-size:13px;">
-          <strong>⭐ Tổng sao bạn vừa kiếm được: <span id="star-count">0</span> Sao</strong><br/>
-          Mẹo test nhanh: Thử nhập sai 2 lần liên tiếp để xem hộp <em>Gợi ý + đếm ngược 15 giây</em>, hoặc bấm nút đỏ <strong>Tắt hẳn</strong> rồi nhập PIN <code>1234</code>!
-        </div>
-      </div>
-
-      <div class="sim-device">
         <div class="sim-screen" id="sim-screen"></div>
+
+        <div class="device-navbar">
+          <button class="nav-btn-mock" onclick="tryEscape('Quay lại (Back)')">◁ Back</button>
+          <button class="nav-btn-mock" onclick="tryEscape('Thoát ra Màn hình chính (Home)')">◯ Home</button>
+          <button class="nav-btn-mock" onclick="tryEscape('Mở ChatGPT / Google tra đáp án')">▢ Mở AI</button>
+        </div>
       </div>
     </div>
   </div>
@@ -296,7 +431,7 @@
   <div class="container">
     <div class="section-head">
       <div class="tag">TÍNH NĂNG & ƯU ĐIỂM NỔI BẬT</div>
-      <h2>Vì sao hàng trăm phụ huynh yêu thích StudyTime?</h2>
+      <h2>Vì sao phụ huynh chọn StudyTime?</h2>
       <p>Thiết kế riêng cho gia đình Việt Nam: vừa quản lý kỷ luật nhẹ nhàng, vừa siêu nhàn cho bố mẹ bận rộn.</p>
     </div>
 
@@ -314,7 +449,7 @@
       <div class="card">
         <div class="icon">🛡️</div>
         <h3>Chống bấm bừa & Nút Tắt hẳn (PIN)</h3>
-        <p>Sai 2 lần liên tiếp sẽ hiện Gợi ý và khóa chờ 15 giây. Khi bố mẹ mượn máy chỉ cần bấm nút đỏ <strong>Tắt hẳn</strong> hoặc <strong>+15p</strong> nhập PIN 4 số.</p>
+        <p>Sai 2 lần liên tiếp sẽ hiện Gợi ý và khóa chờ 15 giây. Chặn nút Home/Recent chống thoát sang AI. Khi bố mẹ mượn máy chỉ cần bấm <strong>Tắt hẳn</strong> hoặc <strong>+15p</strong> nhập PIN 4 số.</p>
       </div>
       <div class="card">
         <div class="icon">📱</div>
@@ -329,7 +464,7 @@
       <div class="card">
         <div class="icon">📺</div>
         <h3>1 APK cho Điện thoại, Tablet & Android TV</h3>
-        <p>Tự nhận diện thiết bị: hỗ trợ Whitelist app học tập không trừ giờ, tự chạy lại khi Restart máy, và điều khiển Remote TV viền sáng vàng rõ nét.</p>
+        <p>Tự nhận diện thiết bị: hỗ trợ Whitelist app học tập không trừ giờ, tự chạy lại khi Restart máy, và điều khiển Remote TV viền sáng vàng + bàn phím số chống chọn bừa.</p>
       </div>
     </div>
   </div>
@@ -444,12 +579,13 @@
 </footer>
 
 <script>
+  // ====== QUESTION BANK ======
   const BANK = {
     MATH: {
       1: [
         { p: "8 + 7 = ?", a: "15", h: "Đếm thêm 7 đơn vị bắt đầu từ 8 nhé!" },
         { p: "16 - 9 = ?", a: "7", h: "Đếm lùi 9 đơn vị từ 16 nhé!" },
-        { p: "Lan có 6 cái kẹo, mẹ cho thêm 5 cái. Hỏi Lan có tất cả bao nhiêu cái kẹo?", a: "11", h: "Làm phép cộng: 6 + 5 nhé!" }
+        { p: "Lan có 6 cái kẹo, mẹ cho thêm 5 cái. Lan có tất cả mấy cái kẹo?", a: "11", h: "Làm phép cộng: 6 + 5 nhé!" }
       ],
       2: [
         { p: "38 + 27 = ?", a: "65", h: "8 + 7 = 15, viết 5 nhớ 1 sang hàng chục!" },
@@ -457,7 +593,7 @@
         { p: "35 : 5 = ?", a: "7", h: "5 nhân mấy bằng 35 nhỉ?" }
       ],
       3: [
-        { p: "7 × 8 = ?", a: "56", h: "Nhớ mẹo: 5, 6, 7, 8 → 56 = 7 × 8!" },
+        { p: "7 × 8 = ?", a: "56", h: "Mẹo vui: 5, 6, 7, 8 → 56 = 7 × 8!" },
         { p: "72 : 9 = ?", a: "8", h: "9 nhân mấy bằng 72 nhỉ?" },
         { p: "Hình vuông cạnh 6 cm có chu vi bao nhiêu cm?", a: "24", h: "Chu vi hình vuông = cạnh × 4 (6 × 4)." }
       ],
@@ -478,7 +614,7 @@
         { p: '"Con mèo" trong tiếng Anh là gì?', a: "Cat", c: ["Cat", "Dog", "Bird", "Fish"], h: "Bắt đầu bằng chữ C." }
       ],
       2: [
-        { p: 'Từ "Elephant" có nghĩa là gì?', a: "Con voi", c: ["Con voi", "Con hổ", "Con thỏ", "Con rùa"], h: "Loài vật to lớn có chiếc vòi dài." },
+        { p: 'Từ "Elephant" có nghĩa là gì?', a: "Con voi", c: ["Con voi", "Con hổ", "Con thỏ", "Con rùa"], h: "Loài vật to lớn có vòi dài." },
         { p: '"Bút chì" trong tiếng Anh là gì?', a: "Pencil", c: ["Pencil", "Ruler", "Chair", "Milk"], h: "Bắt đầu bằng chữ P." }
       ],
       3: [
@@ -518,59 +654,188 @@
     }
   };
 
-  let curGrade = 3, curSubject = "MATH", curQ = null, qIdx = 0;
-  let inputVal = "", wrongStreak = 0, cooldownSec = 0, cooldownTimer = null;
-  let stars = 0, mode = "QUIZ", pinVal = "";
+  const PRESET_PACKS = [
+    {
+      name: "Bảng cửu chương 6–9 (Toán)",
+      count: 6,
+      q: { p: "9 × 8 = ?", a: "72", h: "Nhẩm 9 × 8 = 80 - 8 nhé!" },
+      type: "MATH"
+    },
+    {
+      name: "Từ vựng Động vật & Thiên nhiên (Anh)",
+      count: 6,
+      q: { p: 'Từ "Butterfly" có nghĩa là gì?', a: "Con bướm", c: ["Con bướm", "Con ong", "Con kiến", "Con chim"], h: "Loài côn trùng có đôi cánh sặc sỡ." },
+      type: "ENGLISH"
+    },
+    {
+      name: "Thành ngữ & Lịch sử Việt Nam",
+      count: 6,
+      q: { p: "Vị anh hùng nào đánh tan quân Nam Hán trên sông Bạch Đằng năm 938?", a: "Ngô Quyền", c: ["Ngô Quyền", "Lý Thường Kiệt", "Quang Trung", "Trần Quốc Toản"], h: "Người sáng lập nhà Ngô." },
+      type: "GENERAL"
+    }
+  ];
 
-  document.querySelectorAll("#grade-chips .chip").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll("#grade-chips .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curGrade = Number(btn.dataset.grade);
-      loadNewQuestion();
-    };
-  });
-  document.querySelectorAll("#subject-chips .chip").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll("#subject-chips .chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curSubject = btn.dataset.subject;
-      loadNewQuestion();
-    };
-  });
+  // ====== GLOBAL SIMULATOR STATE ======
+  const state = {
+    tab: "flow",            // flow | quiz | health | parent | rewards
+    deviceMode: "tablet",   // tablet | tv
+    grade: 3,
+    subject: "MATH",        // MATH | ENGLISH | GENERAL | CUSTOM
+    customQuestions: [],
+    stars: 3,
+    round: 1,               // Escalation round (1 -> 2 -> 3)
+    escalationOn: true,
+    // Flow timer state
+    playSec: 12,
+    playTimer: null,
+    activeApp: "YouTube Kids",
+    whitelist: {
+      "Duolingo (Học Tiếng Anh)": true,
+      "VioEdu (Ôn Toán)": true,
+      "Monkey Junior": false,
+      "YouTube Kids (Giải trí)": false
+    },
+    // Screen mode inside device
+    screenMode: "PLAY",     // PLAY | EYE_REST | QUIZ | SUCCESS | PIN | STOPPED | EXTRA15 | BEDTIME | REDEEM_OK
+    pinAction: "STOP",      // STOP | EXTRA15 | BEDTIME_UNLOCK | REDEEM
+    pendingReward: null,
+    pinVal: "",
+    // Quiz progress
+    qIndexInRound: 0,
+    qRequiredInRound: 1,
+    qIdxGlobal: 0,
+    curQ: null,
+    inputVal: "",
+    wrongStreak: 0,
+    cooldownSec: 0,
+    cooldownTimer: null,
+    // Eye rest
+    eyeSec: 20,
+    eyeTimer: null,
+    // Health tab submode
+    healthView: "eye",      // eye | bedtime
+    // Parent tab submode
+    parentSub: "paste",     // paste | packs | qr
+    toastText: "",
+    toastTimer: null
+  };
 
-  function clearCd() {
-    if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
-    cooldownSec = 0;
+  function clearAllTimers() {
+    if (state.playTimer) { clearInterval(state.playTimer); state.playTimer = null; }
+    if (state.cooldownTimer) { clearInterval(state.cooldownTimer); state.cooldownTimer = null; state.cooldownSec = 0; }
+    if (state.eyeTimer) { clearInterval(state.eyeTimer); state.eyeTimer = null; }
   }
 
-  function loadNewQuestion() {
-    clearCd();
-    mode = "QUIZ";
-    inputVal = "";
-    wrongStreak = 0;
-    const list = BANK[curSubject][curGrade];
-    curQ = list[qIdx % list.length];
-    qIdx++;
-    renderSim();
+  function showToast(msg) {
+    state.toastText = msg;
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    renderScreen();
+    state.toastTimer = setTimeout(() => {
+      state.toastText = "";
+      renderScreen();
+    }, 3200);
   }
 
+  function tryEscape(actionName) {
+    const locked = ["QUIZ", "EYE_REST", "BEDTIME", "PIN"].includes(state.screenMode);
+    if (locked) {
+      showToast(`🛡️ Đã chặn "${actionName}"! Không thể thoát sang AI hay app khác khi chưa hoàn thành.`);
+    } else {
+      showToast(`✅ Máy đang mở tự do — bé có thể bấm "${actionName}".`);
+    }
+  }
+
+  function getQuestionsNeededForRound(r) {
+    if (!state.escalationOn) return 1;
+    // In real app: 3 -> 5 -> 7. In web demo: 1 -> 2 -> 3 so visitors experience escalation quickly!
+    return Math.min(3, r);
+  }
+
+  function pickNextQuestion() {
+    if (state.subject === "CUSTOM" && state.customQuestions.length > 0) {
+      const q = state.customQuestions[state.qIdxGlobal % state.customQuestions.length];
+      state.qIdxGlobal++;
+      return q;
+    }
+    const subj = state.subject === "CUSTOM" ? "MATH" : state.subject;
+    const list = BANK[subj][state.grade];
+    const q = list[state.qIdxGlobal % list.length];
+    state.qIdxGlobal++;
+    return q;
+  }
+
+  // ====== FLOW TAB ACTIONS ======
+  function startPlayCountdown(sec = 12) {
+    clearAllTimers();
+    state.playSec = sec;
+    state.screenMode = "PLAY";
+    renderAll();
+    state.playTimer = setInterval(() => {
+      // If active app is whitelisted, pause countdown!
+      if (isWhitelistedApp(state.activeApp)) return;
+      state.playSec--;
+      if (state.playSec <= 0) {
+        clearInterval(state.playTimer);
+        state.playTimer = null;
+        startQuizChallenge();
+      } else {
+        renderScreen();
+      }
+    }, 1000);
+  }
+
+  function isWhitelistedApp(appName) {
+    for (const [k, v] of Object.entries(state.whitelist)) {
+      if (v && k.startsWith(appName)) return true;
+    }
+    return false;
+  }
+
+  function switchActiveApp(appName) {
+    state.activeApp = appName;
+    if (state.screenMode !== "PLAY") startPlayCountdown(12);
+    else renderAll();
+  }
+
+  function startQuizChallenge() {
+    clearAllTimers();
+    state.screenMode = "QUIZ";
+    state.qIndexInRound = 0;
+    state.qRequiredInRound = getQuestionsNeededForRound(state.round);
+    state.curQ = pickNextQuestion();
+    state.inputVal = "";
+    state.wrongStreak = 0;
+    renderAll();
+  }
+
+  function loadAnotherQuestion() {
+    if (state.cooldownTimer) { clearInterval(state.cooldownTimer); state.cooldownTimer = null; state.cooldownSec = 0; }
+    state.screenMode = "QUIZ";
+    state.curQ = pickNextQuestion();
+    state.inputVal = "";
+    state.wrongStreak = 0;
+    renderAll();
+  }
+
+  // ====== QUIZ INTERACTION ======
   function handleWrong(msg) {
-    wrongStreak++;
+    state.wrongStreak++;
     const fb = document.getElementById("sim-fb");
     if (!fb) return;
-    if (wrongStreak >= 2) {
-      cooldownSec = 15;
+    if (state.wrongStreak >= 2) {
+      state.cooldownSec = 15;
       fb.className = "sim-feedback hint";
-      fb.textContent = `Gợi ý: ${curQ.h} — Hãy suy nghĩ kỹ và thử lại sau ${cooldownSec}s!`;
-      cooldownTimer = setInterval(() => {
-        cooldownSec--;
-        if (cooldownSec <= 0) {
-          clearCd();
-          wrongStreak = 0;
-          fb.textContent = `Gợi ý: ${curQ.h} — Bé thử trả lời lại nào!`;
-        } else {
-          fb.textContent = `Gợi ý: ${curQ.h} — Hãy suy nghĩ kỹ và thử lại sau ${cooldownSec}s!`;
+      fb.textContent = `💡 Gợi ý: ${state.curQ.h} — Suy nghĩ kỹ và thử lại sau ${state.cooldownSec}s!`;
+      state.cooldownTimer = setInterval(() => {
+        state.cooldownSec--;
+        const fbLive = document.getElementById("sim-fb");
+        if (state.cooldownSec <= 0) {
+          clearInterval(state.cooldownTimer);
+          state.cooldownTimer = null;
+          state.wrongStreak = 0;
+          if (fbLive) fbLive.textContent = `💡 Gợi ý: ${state.curQ.h} — Bé thử trả lời lại nào!`;
+        } else if (fbLive) {
+          fbLive.textContent = `💡 Gợi ý: ${state.curQ.h} — Suy nghĩ kỹ và thử lại sau ${state.cooldownSec}s!`;
         }
       }, 1000);
     } else {
@@ -580,133 +845,549 @@
   }
 
   function handleCorrect() {
-    clearCd();
-    stars++;
-    document.getElementById("star-count").textContent = stars;
-    mode = "SUCCESS";
-    renderSim();
+    if (state.cooldownTimer) { clearInterval(state.cooldownTimer); state.cooldownTimer = null; state.cooldownSec = 0; }
+    state.qIndexInRound++;
+    if (state.qIndexInRound < state.qRequiredInRound) {
+      state.curQ = pickNextQuestion();
+      state.inputVal = "";
+      state.wrongStreak = 0;
+      showToast(`✅ Chính xác! Còn ${state.qRequiredInRound - state.qIndexInRound} câu nữa để mở khóa Lượt ${state.round}.`);
+      renderScreen();
+    } else {
+      state.stars++;
+      state.screenMode = "SUCCESS";
+      renderAll();
+    }
+  }
+
+  function nextRoundAfterSuccess() {
+    state.round++;
+    if (state.tab === "flow") {
+      startPlayCountdown(12);
+    } else {
+      startQuizChallenge();
+    }
   }
 
   function pressKey(k) {
-    if (cooldownSec > 0) return;
+    if (state.cooldownSec > 0) return;
     if (k === "DEL") {
-      inputVal = inputVal.slice(0, -1);
-      document.getElementById("sim-in").textContent = inputVal || "Nhập đáp án...";
+      state.inputVal = state.inputVal.slice(0, -1);
+      const box = document.getElementById("sim-in");
+      if (box) box.textContent = state.inputVal || "Nhập đáp án...";
     } else if (k === "OK") {
-      if (!inputVal) return;
-      if (inputVal === curQ.a) handleCorrect();
+      if (!state.inputVal) return;
+      if (state.inputVal === state.curQ.a) handleCorrect();
       else {
-        inputVal = "";
-        document.getElementById("sim-in").textContent = "Nhập đáp án...";
-        handleWrong("Chưa đúng rồi, bé tính lại cẩn thận nhé! (Thử sai thêm 1 lần để xem Gợi ý + khóa 15s)");
+        state.inputVal = "";
+        const box = document.getElementById("sim-in");
+        if (box) box.textContent = "Nhập đáp án...";
+        handleWrong("Chưa đúng rồi! Bé tính lại nhé (Thử sai lần 2 để xem Gợi ý + phạt 15s).");
       }
-    } else if (inputVal.length < 6) {
-      inputVal += k;
-      document.getElementById("sim-in").textContent = inputVal;
+    } else if (state.inputVal.length < 6) {
+      state.inputVal += k;
+      const box = document.getElementById("sim-in");
+      if (box) box.textContent = state.inputVal;
     }
   }
 
   function pickChoice(val) {
-    if (cooldownSec > 0) return;
-    if (val === curQ.a) handleCorrect();
-    else handleWrong("Chưa đúng rồi! Bé chọn lại đáp án khác nhé.");
+    if (state.cooldownSec > 0) return;
+    if (val === state.curQ.a) handleCorrect();
+    else handleWrong("Chưa đúng rồi! Thử chọn lại (Sai 2 lần sẽ hiện Gợi ý + chờ 15s).");
   }
 
-  function openPin() {
-    clearCd();
-    mode = "PIN";
-    pinVal = "";
-    renderSim();
+  // ====== PIN ACTIONS ======
+  function openPin(action, rewardObj = null) {
+    clearAllTimers();
+    state.pinAction = action;
+    state.pendingReward = rewardObj;
+    state.pinVal = "";
+    state.screenMode = "PIN";
+    renderScreen();
   }
 
   function pressPin(k) {
-    if (k === "BACK") { mode = "QUIZ"; renderSim(); return; }
-    if (k === "DEL") { pinVal = pinVal.slice(0, -1); }
-    else if (pinVal.length < 4) { pinVal += k; }
+    if (k === "BACK") {
+      if (state.pinAction === "BEDTIME_UNLOCK") { state.screenMode = "BEDTIME"; renderScreen(); return; }
+      if (state.pinAction === "REDEEM") { startQuizChallenge(); return; }
+      state.screenMode = "QUIZ"; renderScreen(); return;
+    }
+    if (k === "DEL") state.pinVal = state.pinVal.slice(0, -1);
+    else if (state.pinVal.length < 4) state.pinVal += k;
+
     const disp = document.getElementById("pin-disp");
-    if (disp) disp.textContent = "●".repeat(pinVal.length) + "○".repeat(4 - pinVal.length);
-    if (pinVal.length === 4) {
-      if (pinVal === "1234") {
-        mode = "STOPPED";
-        renderSim();
+    if (disp) disp.textContent = "●".repeat(state.pinVal.length) + "○".repeat(4 - state.pinVal.length);
+
+    if (state.pinVal.length === 4) {
+      if (state.pinVal === "1234") {
+        if (state.pinAction === "STOP") {
+          state.screenMode = "STOPPED";
+        } else if (state.pinAction === "EXTRA15") {
+          state.screenMode = "EXTRA15";
+        } else if (state.pinAction === "BEDTIME_UNLOCK") {
+          state.screenMode = "STOPPED";
+        } else if (state.pinAction === "REDEEM" && state.pendingReward) {
+          state.stars = Math.max(0, state.stars - state.pendingReward.cost);
+          state.screenMode = "REDEEM_OK";
+        }
+        renderAll();
       } else {
-        pinVal = "";
+        state.pinVal = "";
         if (disp) disp.textContent = "○○○○";
         const err = document.getElementById("pin-err");
-        if (err) err.textContent = "Sai mã PIN! (PIN mặc định thử nghiệm là 1234)";
+        if (err) err.textContent = "Sai mã PIN! (PIN thử nghiệm mặc định là 1234)";
       }
     }
   }
 
-  function renderSim() {
+  // ====== HEALTH TAB (EYE REST & BEDTIME) ======
+  function startEyeRest(sec = 20) {
+    clearAllTimers();
+    state.healthView = "eye";
+    state.eyeSec = sec;
+    state.screenMode = "EYE_REST";
+    renderAll();
+    state.eyeTimer = setInterval(() => {
+      state.eyeSec--;
+      if (state.eyeSec <= 0) {
+        clearInterval(state.eyeTimer);
+        state.eyeTimer = null;
+        startQuizChallenge();
+      } else {
+        renderScreen();
+      }
+    }, 1000);
+  }
+
+  function showBedtime() {
+    clearAllTimers();
+    state.healthView = "bedtime";
+    state.screenMode = "BEDTIME";
+    renderAll();
+  }
+
+  // ====== PARENT TAB (ADD QUESTIONS / PACKS / QR) ======
+  function addBulkQuestion() {
+    const raw = document.getElementById("bulk-input").value.trim();
+    if (!raw) return;
+    const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+    let added = 0;
+    for (const line of lines) {
+      const parts = line.split("|").map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        const prompt = parts[0];
+        const ans = parts[1];
+        if (parts.length >= 3) {
+          const choices = [...new Set(parts.slice(1))];
+          // Shuffle choices
+          choices.sort(() => Math.random() - 0.5);
+          state.customQuestions.unshift({ p: prompt, a: ans, c: choices, h: "Câu hỏi riêng do bố mẹ vừa nạp!" });
+        } else {
+          state.customQuestions.unshift({ p: prompt, a: ans, h: "Câu hỏi tự luận số do bố mẹ vừa nạp!" });
+        }
+        added++;
+      }
+    }
+    if (added > 0) {
+      state.subject = "CUSTOM";
+      state.qIdxGlobal = 0;
+      startQuizChallenge();
+      showToast(`✅ Đã nạp ${added} câu hỏi riêng lên máy con ngay lập tức!`);
+    }
+  }
+
+  function loadPresetPack(idx) {
+    const pack = PRESET_PACKS[idx];
+    state.customQuestions.unshift(pack.q);
+    state.subject = "CUSTOM";
+    state.qIdxGlobal = 0;
+    startQuizChallenge();
+    showToast(`📦 Đã nạp gói "${pack.name}" (${pack.count} câu) thành công!`);
+  }
+
+  function remoteUpdate(newGrade, newRound) {
+    state.grade = newGrade;
+    state.round = newRound;
+    state.subject = "MATH";
+    startQuizChallenge();
+    showToast(`📡 Đã đồng bộ từ điện thoại qua Wi-Fi: Lớp ${newGrade} • Lượt ${newRound}!`);
+  }
+
+  // ====== REWARDS & WHITELIST ======
+  function tryRedeem(title, cost) {
+    if (state.stars < cost) {
+      showToast(`⭐ Bé cần ${cost} Sao (hiện có ${state.stars} Sao). Hãy giải thêm bài để tích Sao nhé!`);
+      return;
+    }
+    openPin("REDEEM", { title, cost });
+  }
+
+  function toggleWhitelist(key) {
+    state.whitelist[key] = !state.whitelist[key];
+    renderAll();
+  }
+
+  // ====== TAB SWITCHING ======
+  document.querySelectorAll("#demo-nav .demo-tab").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#demo-nav .demo-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.tab = btn.dataset.tab;
+      clearAllTimers();
+      if (state.tab === "flow") {
+        startPlayCountdown(12);
+      } else if (state.tab === "quiz") {
+        startQuizChallenge();
+      } else if (state.tab === "health") {
+        if (state.healthView === "bedtime") showBedtime();
+        else startEyeRest(20);
+      } else if (state.tab === "parent") {
+        startQuizChallenge();
+      } else if (state.tab === "rewards") {
+        state.activeApp = "Duolingo";
+        startPlayCountdown(15);
+      }
+    };
+  });
+
+  // ====== RENDER LEFT CONTROLS ======
+  function renderControls() {
+    const el = document.getElementById("sim-controls");
+    const realCount = state.escalationOn ? (3 + (state.round - 1) * 2) : 3;
+
+    if (state.tab === "flow") {
+      el.innerHTML = `
+        <h3>⏱️ 1. Mô phỏng luồng Đếm giờ → Khóa</h3>
+        <p class="sim-sub">Xem cách StudyTime chạy ngầm khi bé đang xem YouTube Kids: hiện <strong>cảnh báo đỏ 10 giây cuối</strong> rồi tự khóa bật bài tập.</p>
+
+        <span class="ctrl-label">Bé đang mở ứng dụng nào?</span>
+        <div class="chip-group">
+          <button class="chip ${state.activeApp === 'YouTube Kids' ? 'active' : ''}" onclick="switchActiveApp('YouTube Kids')">▶️ YouTube Kids (Trừ giờ)</button>
+          <button class="chip ${state.activeApp === 'Duolingo' ? 'active' : ''}" onclick="switchActiveApp('Duolingo')">🦉 Duolingo (Whitelist)</button>
+        </div>
+
+        <span class="ctrl-label">Thao tác tua nhanh thời gian:</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button class="btn btn-primary btn-sm" onclick="startPlayCountdown(12)">🔄 Chạy lại 12 giây</button>
+          <button class="btn btn-amber btn-sm" onclick="startPlayCountdown(5)">⚠️ Tua tới còn 5 giây</button>
+          <button class="btn btn-red btn-sm" onclick="startQuizChallenge()">🔒 Hết giờ ngay (Khóa)</button>
+          <button class="btn btn-green btn-sm" onclick="startEyeRest(6)">👁️ Bật Nghỉ mắt trước</button>
+        </div>
+
+        <div class="toggle-row">
+          <span>📈 Càng chơi lâu, số câu càng tăng</span>
+          <button class="switch ${state.escalationOn ? 'on' : ''}" onclick="state.escalationOn=!state.escalationOn;renderAll();"></button>
+        </div>
+        <div style="font-size:12.5px;color:#475569;margin-bottom:10px;">
+          Hiện tại: <strong>Lượt ${state.round}</strong> → Demo cần giải <strong>${getQuestionsNeededForRound(state.round)} câu</strong> (trong app thật là <strong>${realCount} câu</strong>).
+        </div>
+
+        <div class="sim-status-bar">
+          <span>⭐ Sao: ${state.stars}</span>
+          <span>🔁 Lượt: ${state.round}</span>
+          <span>📚 Lớp ${state.grade}</span>
+        </div>`;
+      return;
+    }
+
+    if (state.tab === "quiz") {
+      el.innerHTML = `
+        <h3>🧠 2. Giải bài tập & Chống bấm bừa</h3>
+        <p class="sim-sub">Thử nhập <strong>sai 2 lần</strong> để xem Gợi ý + phạt 15 giây, bấm <strong>Back/Home/Mở AI</strong> dưới chân máy, hoặc bật <strong>Chế độ Android TV</strong>!</p>
+
+        <span class="ctrl-label">Chế độ thiết bị:</span>
+        <div class="chip-group">
+          <button class="chip ${state.deviceMode === 'tablet' ? 'active' : ''}" onclick="state.deviceMode='tablet';renderAll();">📱 Phone / Tablet</button>
+          <button class="chip ${state.deviceMode === 'tv' ? 'active' : ''}" onclick="state.deviceMode='tv';renderAll();">📺 Android TV (Viền vàng D-Pad)</button>
+        </div>
+
+        <span class="ctrl-label">Chọn Khối lớp (Lớp 1–5):</span>
+        <div class="chip-group">
+          ${[1,2,3,4,5].map(g => `<button class="chip ${state.grade===g?'active':''}" onclick="state.grade=${g};loadAnotherQuestion();">Lớp ${g}</button>`).join("")}
+        </div>
+
+        <span class="ctrl-label">Chọn Môn học:</span>
+        <div class="chip-group">
+          <button class="chip ${state.subject==='MATH'?'active':''}" onclick="state.subject='MATH';loadAnotherQuestion();">Toán (Phím số)</button>
+          <button class="chip ${state.subject==='ENGLISH'?'active':''}" onclick="state.subject='ENGLISH';loadAnotherQuestion();">Tiếng Anh</button>
+          <button class="chip ${state.subject==='GENERAL'?'active':''}" onclick="state.subject='GENERAL';loadAnotherQuestion();">Tiếng Việt & Khoa học</button>
+          ${state.customQuestions.length ? `<button class="chip ${state.subject==='CUSTOM'?'active':''}" onclick="state.subject='CUSTOM';loadAnotherQuestion();">Câu riêng (${state.customQuestions.length})</button>` : ''}
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="loadAnotherQuestion()">🔄 Đổi câu khác</button>
+          <button class="btn btn-light btn-sm" onclick="tryEscape('Mở ChatGPT')">🛡️ Thử trốn sang AI</button>
+        </div>
+
+        <div class="sim-status-bar">
+          <span>⭐ Sao: ${state.stars}</span>
+          <span>🔑 PIN bố mẹ: 1234</span>
+        </div>`;
+      return;
+    }
+
+    if (state.tab === "health") {
+      el.innerHTML = `
+        <h3>👁️ 3. Bảo vệ mắt 20-20-20 & Giờ đi ngủ</h3>
+        <p class="sim-sub">Hai chế độ bảo vệ sức khỏe tự động giúp bé không cận thị và không thức khuya xem điện thoại/TV.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <button class="btn ${state.healthView==='eye'?'btn-green':'btn-light'}" onclick="startEyeRest(20)">👁️ Nghỉ mắt 20-20-20</button>
+          <button class="btn ${state.healthView==='bedtime'?'btn-primary':'btn-light'}" onclick="showBedtime()">🌙 Giờ đi ngủ (21:30)</button>
+        </div>
+
+        ${state.healthView === 'eye' ? `
+          <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:14px;border-radius:14px;font-size:13.5px;color:#065f46;">
+            <strong>Cơ chế 20-20-20:</strong> Hết giờ chơi, máy hiện màn hình xanh dịu mắt đếm ngược <strong>20 giây</strong> nhắc bé nhìn ra xa 6m rồi mới hiện bài tập.<br/><br/>
+            <button class="btn btn-green btn-sm" onclick="startEyeRest(3)">⏩ Tua nhanh còn 3 giây</button>
+          </div>
+        ` : `
+          <div style="background:#eef2ff;border:1px solid #c7d2fe;padding:14px;border-radius:14px;font-size:13.5px;color:#312e81;">
+            <strong>Cơ chế Giờ đi ngủ (21:30 – 07:00):</strong> Tới giờ ngủ, màn hình chuyển nền tối dịu mắt và <strong>ẩn toàn bộ bài tập</strong> — bé không thể giải bài để chơi tiếp. Chỉ bố mẹ nhập PIN <code>1234</code> mới mở được.
+          </div>
+        `}`;
+      return;
+    }
+
+    if (state.tab === "parent") {
+      el.innerHTML = `
+        <h3>📱 4. Thêm câu hỏi & Điều khiển qua QR Wi-Fi</h3>
+        <p class="sim-sub">3 cách siêu nhàn để bố mẹ đưa đề ôn thi trên lớp vào máy con mà không cần giật máy để gõ.</p>
+
+        <div class="chip-group">
+          <button class="chip ${state.parentSub==='paste'?'active':''}" onclick="state.parentSub='paste';renderControls();">📋 1. Dán nhanh</button>
+          <button class="chip ${state.parentSub==='packs'?'active':''}" onclick="state.parentSub='packs';renderControls();">📦 2. Bộ đề có sẵn</button>
+          <button class="chip ${state.parentSub==='qr'?'active':''}" onclick="state.parentSub='qr';renderControls();">📡 3. Quét QR Wi-Fi</button>
+        </div>
+
+        ${state.parentSub === 'paste' ? `
+          <span class="ctrl-label">Dán câu hỏi theo cú pháp (Câu hỏi | Đáp án đúng | Nhiễu 1 | Nhiễu 2):</span>
+          <textarea id="bulk-input" class="sim-textarea">Thủ đô của Việt Nam là gì? | Hà Nội | Đà Nẵng | Huế | Cần Thơ</textarea>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="addBulkQuestion()">🚀 Nạp câu hỏi này lên máy con ngay</button>
+          <div style="font-size:12px;color:#64748b;margin-top:6px;">Thử sửa nội dung phía trên rồi bấm nút xanh — câu hỏi sẽ hiện ngay bên màn hình máy con!</div>
+        ` : state.parentSub === 'packs' ? `
+          <span class="ctrl-label">Bấm 1 chạm để nạp bộ ôn tập chuẩn Tiểu học:</span>
+          ${PRESET_PACKS.map((pk, i) => `
+            <div class="pack-card">
+              <div><strong>${pk.name}</strong><br/><span style="color:#64748b;font-size:12px;">${pk.count} câu hỏi chọn lọc</span></div>
+              <button class="btn btn-primary btn-sm" onclick="loadPresetPack(${i})">+ Nạp ngay</button>
+            </div>`).join("")}
+        ` : `
+          <div style="text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;">
+            <div style="font-weight:800;font-size:13.5px;color:#1d4ed8;">Quét mã QR từ điện thoại bố mẹ (Cùng Wi-Fi)</div>
+            <div class="qr-mock">
+              ${[1,1,1,0,1,1,1, 1,0,1,1,1,0,1, 1,1,1,0,1,1,1, 0,1,0,1,0,1,0, 1,1,1,0,1,0,1, 1,0,1,1,0,1,0, 1,1,1,0,1,1,1].map(v => `<div class="${v?'qr-c':'qr-w'}"></div>`).join("")}
+            </div>
+            <div style="font-size:12px;color:#475569;margin-bottom:10px;">Địa chỉ nội bộ: <code>http://192.168.1.15:8765</code></div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="remoteUpdate(1, 1)">📡 Đẩy Lớp 1 lên TV</button>
+              <button class="btn btn-amber btn-sm" onclick="remoteUpdate(5, 3)">📡 Đẩy Lớp 5 (Lượt 3)</button>
+            </div>
+          </div>
+        `}`;
+      return;
+    }
+
+    if (state.tab === "rewards") {
+      el.innerHTML = `
+        <h3>⭐ 5. Tích Sao đổi quà & Whitelist học tập</h3>
+        <p class="sim-sub">Bé giải đúng được cộng Sao để đổi phần thưởng thật; các app học tập trong Whitelist sẽ tự động <strong>tạm dừng đếm giờ</strong>.</p>
+
+        <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px;margin-bottom:12px;">
+          <div style="font-weight:800;color:#92400e;margin-bottom:8px;">⭐ Quỹ Sao hiện tại của bé: ${state.stars} Sao</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-amber btn-sm" onclick="tryRedeem('Thêm 15 phút xem hoạt hình', 2)">🎁 Đổi 2⭐: +15p xem phim</button>
+            <button class="btn btn-green btn-sm" onclick="tryRedeem('Đi ăn kem cuối tuần', 5)">🍦 Đổi 5⭐: Ăn kem</button>
+          </div>
+        </div>
+
+        <span class="ctrl-label">Danh sách App Học Tập (Whitelist - không trừ giờ):</span>
+        ${Object.entries(state.whitelist).map(([name, on]) => `
+          <div class="toggle-row">
+            <span>${name}</span>
+            <button class="switch ${on ? 'on' : ''}" onclick="toggleWhitelist('${name}')"></button>
+          </div>`).join("")}
+      `;
+    }
+  }
+
+  // ====== RENDER RIGHT DEVICE SCREEN ======
+  function renderScreen() {
+    const dev = document.getElementById("sim-device");
     const el = document.getElementById("sim-screen");
-    const labelMap = { MATH: `Toán Lớp ${curGrade}`, ENGLISH: `Tiếng Anh Lớp ${curGrade}`, GENERAL: `Kiến thức Lớp ${curGrade}` };
+    const label = document.getElementById("device-mode-label");
+    const clock = document.getElementById("device-clock");
 
-    if (mode === "SUCCESS") {
-      el.innerHTML = `
-        <div style="text-align:center;margin:auto 0;">
-          <div style="font-size:48px;">🎉 ⭐ 🎉</div>
-          <h3 style="color:#15803d;font-size:24px;margin:10px 0 6px;">Xuất sắc! Bé đã hoàn thành thử thách!</h3>
-          <p style="color:#475569;margin:0 0 20px;">Bé nhận được +1 Sao thưởng (Tổng: ${stars} ⭐).</p>
-          <button class="btn btn-green" style="width:100%;" onclick="loadNewQuestion()">Mở khóa & Thử câu tiếp theo</button>
-        </div>`;
-      return;
-    }
+    dev.classList.toggle("tv-mode", state.deviceMode === "tv");
+    label.textContent = state.deviceMode === "tv" ? "📺 Chế độ Android TV (Remote D-Pad)" : "📱 Chế độ Tablet / Điện thoại";
+    clock.textContent = `StudyTime v1.2.0 • Lượt ${state.round} • ⭐ ${state.stars}`;
 
-    if (mode === "STOPPED") {
-      el.innerHTML = `
-        <div style="text-align:center;margin:auto 0;">
-          <div style="font-size:46px;">🔓</div>
-          <h3 style="color:#1d4ed8;font-size:22px;margin:10px 0 6px;">Đã TẮT HẲN giám sát!</h3>
-          <p style="color:#475569;margin:0 0 20px;">Phụ huynh đã nhập đúng mã PIN 1234 và có thể dùng máy thoải mái.</p>
-          <button class="btn btn-primary" style="width:100%;" onclick="loadNewQuestion()">Quay lại thử bài tập</button>
-        </div>`;
-      return;
-    }
+    el.className = "sim-screen";
+    const toastHtml = state.toastText ? `<div class="screen-toast">${state.toastText}</div>` : "";
 
-    if (mode === "PIN") {
+    // 1. PLAY MODE (Child watching YouTube / Learning)
+    if (state.screenMode === "PLAY") {
+      el.classList.add("play-bg");
+      const paused = isWhitelistedApp(state.activeApp);
+      const isWarn = !paused && state.playSec <= 10;
       el.innerHTML = `
         <div>
-          <h3 style="text-align:center;color:#dc2626;margin:4px 0 8px;">Nhập PIN để TẮT HẲN giám sát</h3>
-          <div id="pin-disp" style="text-align:center;font-size:32px;color:#1d4ed8;letter-spacing:6px;margin:8px 0;">○○○○</div>
-          <div id="pin-err" style="text-align:center;color:#b91c1c;font-size:13px;min-height:20px;margin-bottom:8px;">(Nhập 1234 để thử tắt hẳn)</div>
+          ${isWarn ? `<div class="warn-banner">⚠️ Cảnh báo: Còn ${state.playSec} giây nữa sẽ bật bài tập StudyTime!</div>` :
+            paused ? `<div style="background:#065f46;color:#d1fae5;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;">⏸️ Đang học ${state.activeApp} (Whitelist) — Tạm dừng trừ giờ!</div>` :
+            `<div style="background:rgba(255,255,255,.1);color:#bfdbfe;padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:700;text-align:center;">🟢 StudyTime đang đếm giờ ngầm...</div>`}
+        </div>
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:52px;margin-bottom:8px;">${paused ? '🦉' : '🎬'}</div>
+          <div style="font-size:19px;font-weight:800;margin-bottom:4px;">Bé đang mở: ${state.activeApp}</div>
+          <div style="font-size:44px;font-weight:900;color:${isWarn ? '#f87171' : paused ? '#4ade80' : '#60a5fa'};font-variant-numeric:tabular-nums;">
+            00:${String(state.playSec).padStart(2, '0')}
+          </div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:6px;">
+            ${paused ? 'Đồng hồ tự đứng yên vì đây là ứng dụng học tập được bố mẹ cho phép.' : 'Hết đếm ngược sẽ tự khóa màn hình & hiện bài tập.'}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="btn btn-primary btn-sm" onclick="startQuizChallenge()">⏩ Hết giờ ngay</button>
+          <button class="btn btn-outline btn-sm" onclick="switchActiveApp(state.activeApp==='Duolingo'?'YouTube Kids':'Duolingo')">🔄 Đổi sang ${state.activeApp==='Duolingo'?'YouTube Kids':'Duolingo'}</button>
+        </div>
+        ${toastHtml}`;
+      return;
+    }
+
+    // 2. EYE REST 20-20-20
+    if (state.screenMode === "EYE_REST") {
+      el.classList.add("eye-bg");
+      el.innerHTML = `
+        <div style="text-align:center;font-size:13px;font-weight:700;color:#a7f3d0;">CHẾ ĐỘ BẢO VỆ MẮT 20-20-20</div>
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:54px;">👀 🌿</div>
+          <h3 style="font-size:23px;margin:8px 0;">Thư giãn đôi mắt nào bé ơi!</h3>
+          <p style="color:#d1fae5;font-size:14px;margin:0 0 14px;">Hãy nhìn ra cửa sổ hoặc vật cách xa 6 mét để mắt được nghỉ ngơi nhé.</p>
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:999px;border:5px solid #6ee7b7;font-size:32px;font-weight:900;">
+            ${state.eyeSec}s
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-outline btn-sm" onclick="startQuizChallenge()">Bỏ qua & Sang bài tập ngay →</button>
+        </div>
+        ${toastHtml}`;
+      return;
+    }
+
+    // 3. BEDTIME MODE
+    if (state.screenMode === "BEDTIME") {
+      el.classList.add("dark-bg");
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#a5b4fc;font-weight:700;">
+          <span>🌙 GIỜ ĐI NGỦ (21:30 – 07:00)</span>
+          <button class="sim-btn-stop" onclick="openPin('BEDTIME_UNLOCK')">Mở khóa PIN</button>
+        </div>
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:62px;">🌙 ✨ 😴</div>
+          <h3 style="font-size:24px;margin:10px 0 8px;color:#e0e7ff;">Chúc bé ngủ ngon!</h3>
+          <p style="color:#94a3b8;font-size:14px;max-width:340px;margin:0 auto;">
+            Thiết bị đã tự động khóa ban đêm để bảo vệ giấc ngủ. Không có bài tập để mở khóa vào giờ này. Hẹn gặp bé vào sáng mai lúc 07:00!
+          </p>
+        </div>
+        <div style="text-align:center;font-size:12px;color:#64748b;">
+          Bố mẹ cần dùng máy gấp? Bấm <strong>Mở khóa PIN</strong> góc trên phải (PIN: 1234).
+        </div>
+        ${toastHtml}`;
+      return;
+    }
+
+    // 4. SUCCESS / STOPPED / EXTRA15 / REDEEM_OK
+    if (state.screenMode === "SUCCESS") {
+      el.innerHTML = `
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:50px;">🎉 ⭐ 🎉</div>
+          <h3 style="color:#15803d;font-size:23px;margin:10px 0 6px;">Xuất sắc! Hoàn thành Lượt ${state.round}!</h3>
+          <p style="color:#475569;margin:0 0 18px;font-size:14.5px;">
+            Bé nhận được <strong>+1 Sao thưởng</strong> (Tổng: ${state.stars} ⭐).<br/>
+            ${state.escalationOn ? `Lượt sau (Lượt ${state.round + 1}) sẽ tăng lên <strong>${getQuestionsNeededForRound(state.round + 1)} câu</strong>!` : ''}
+          </p>
+          <button class="btn btn-green" style="width:100%;" onclick="nextRoundAfterSuccess()">🔓 Mở khóa & Chơi tiếp Lượt ${state.round + 1}</button>
+        </div>${toastHtml}`;
+      return;
+    }
+
+    if (state.screenMode === "STOPPED" || state.screenMode === "EXTRA15" || state.screenMode === "REDEEM_OK") {
+      const info = state.screenMode === "STOPPED"
+        ? { icon: "🔓", title: "Đã TẮT HẲN giám sát!", desc: "Phụ huynh đã nhập đúng PIN 1234. Máy hoạt động tự do cho đến khi bật lại." }
+        : state.screenMode === "EXTRA15"
+        ? { icon: "⏳", title: "Đã cộng thêm +15 phút!", desc: "Phụ huynh đã phê duyệt gia hạn thêm 15 phút chơi bằng mã PIN 1234." }
+        : { icon: "🎁", title: `Đổi quà thành công: ${state.pendingReward?.title}`, desc: `Phụ huynh đã duyệt trừ ${state.pendingReward?.cost}⭐ (Còn lại: ${state.stars} ⭐).` };
+      el.innerHTML = `
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:50px;">${info.icon}</div>
+          <h3 style="color:#1d4ed8;font-size:22px;margin:10px 0 6px;">${info.title}</h3>
+          <p style="color:#475569;margin:0 0 20px;font-size:14px;">${info.desc}</p>
+          <button class="btn btn-primary" style="width:100%;" onclick="startQuizChallenge()">Quay lại màn hình bài tập</button>
+        </div>${toastHtml}`;
+      return;
+    }
+
+    // 5. PIN SCREEN
+    if (state.screenMode === "PIN") {
+      const pinTitle = state.pinAction === "STOP" ? "Nhập PIN để TẮT HẲN giám sát"
+        : state.pinAction === "EXTRA15" ? "Nhập PIN để gia hạn +15 phút"
+        : state.pinAction === "REDEEM" ? `Nhập PIN duyệt đổi quà (${state.pendingReward?.cost}⭐)`
+        : "Nhập PIN để mở khóa Giờ đi ngủ";
+      el.innerHTML = `
+        <div>
+          <h3 style="text-align:center;color:#dc2626;margin:4px 0 8px;font-size:18px;">🔐 ${pinTitle}</h3>
+          <div id="pin-disp" style="text-align:center;font-size:32px;color:#1d4ed8;letter-spacing:6px;margin:6px 0;">○○○○</div>
+          <div id="pin-err" style="text-align:center;color:#b91c1c;font-size:12.5px;min-height:18px;margin-bottom:8px;">(Nhập 1234 để xác nhận Phụ huynh)</div>
           <div class="keypad">
             ${["1","2","3","4","5","6","7","8","9"].map(d => `<button class="key" onclick="pressPin('${d}')">${d}</button>`).join("")}
             <button class="key" style="font-size:14px;" onclick="pressPin('BACK')">Quay lại</button>
             <button class="key" onclick="pressPin('0')">0</button>
-            <button class="key del" style="font-size:15px;" onclick="pressPin('DEL')">Xóa</button>
+            <button class="key del" style="font-size:14px;" onclick="pressPin('DEL')">Xóa</button>
           </div>
-        </div>`;
+        </div>${toastHtml}`;
       return;
     }
 
-    const controlsHtml = curSubject === "MATH"
+    // 6. QUIZ CHALLENGE SCREEN
+    const labelMap = { MATH: `Toán Lớp ${state.grade}`, ENGLISH: `Tiếng Anh Lớp ${state.grade}`, GENERAL: `Kiến thức Lớp ${state.grade}`, CUSTOM: `Câu hỏi riêng` };
+    const pct = Math.round((state.qIndexInRound / state.qRequiredInRound) * 100);
+    const isNumeric = !state.curQ.c;
+
+    const controlsHtml = isNumeric
       ? `
         <div class="sim-input-box" id="sim-in">Nhập đáp án...</div>
         <div class="keypad">
-          ${["1","2","3","4","5","6","7","8","9"].map(d => `<button class="key" onclick="pressKey('${d}')">${d}</button>`).join("")}
+          ${["1","2","3","4","5","6","7","8","9"].map((d, i) => `<button class="key ${state.deviceMode==='tv'&&i===4?'tv-focus':''}" onclick="pressKey('${d}')">${d}</button>`).join("")}
           <button class="key del" onclick="pressKey('DEL')">Xóa</button>
           <button class="key" onclick="pressKey('0')">0</button>
           <button class="key submit" onclick="pressKey('OK')">Nộp bài</button>
         </div>`
       : `
         <div class="choices">
-          ${curQ.c.map(opt => `<button class="choice-btn" onclick="pickChoice('${opt.replace(/'/g,"\\'")}')">${opt}</button>`).join("")}
+          ${state.curQ.c.map((opt, i) => `<button class="choice-btn ${state.deviceMode==='tv'&&i===0?'tv-focus':''}" onclick="pickChoice('${opt.replace(/'/g,"\\'")}')">${opt}</button>`).join("")}
         </div>`;
 
     el.innerHTML = `
       <div>
         <div class="sim-top">
-          <span class="sim-badge">${labelMap[curSubject]} • Lượt 1</span>
+          <span class="sim-badge">${labelMap[state.subject]} • Câu ${state.qIndexInRound + 1}/${state.qRequiredInRound}</span>
           <div style="display:flex;gap:6px;">
-            <button class="sim-btn-extra" onclick="openPin()">+15p</button>
-            <button class="sim-btn-stop" onclick="openPin()">Tắt hẳn</button>
+            <button class="sim-btn-extra" onclick="openPin('EXTRA15')">+15p</button>
+            <button class="sim-btn-stop" onclick="openPin('STOP')">Tắt hẳn</button>
           </div>
         </div>
-        <div class="sim-prompt">${curQ.p}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="sim-prompt">${state.curQ.p}</div>
         <div id="sim-fb" class="sim-feedback"></div>
       </div>
-      <div>${controlsHtml}</div>`;
+      <div>${controlsHtml}</div>
+      ${toastHtml}`;
+  }
+
+  function renderAll() {
+    renderControls();
+    renderScreen();
   }
 
   function showTab(tab, btn) {
@@ -716,7 +1397,8 @@
     document.getElementById("tab-tv").style.display = tab === "tv" ? "grid" : "none";
   }
 
-  loadNewQuestion();
+  // Init on Tab 1 (Flow)
+  startPlayCountdown(12);
 </script>
 </body>
 </html>
