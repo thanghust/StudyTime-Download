@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyTime – Học để đổi giờ chơi (Điện thoại, Tablet & Android TV)</title>
+  <meta name="description" content="Ứng dụng miễn phí giúp phụ huynh quản lý thời gian dùng điện thoại, máy tính bảng và Android TV cho học sinh Tiểu học (Lớp 1–5)." />
+  <link rel="icon" type="image/png" href="assets/studytime_logo.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--primary-dark); }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      border: none; cursor: pointer; transition: transform .15s, filter .15s;
+    }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.28); }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+    .btn-light { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--border); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(150deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; font-weight: 800; font-size: 12px; letter-spacing: .3px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 0 16px; }
+    .hero p.lead { font-size: 17px; color: #dbeafe; margin: 0 0 26px; max-width: 580px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #bfdbfe; }
+    .hero-meta span { background: rgba(255,255,255,.1); padding: 5px 12px; border-radius: 999px; }
+    .hero-video-card {
+      background: #0b1120; border: 2px solid rgba(147,197,253,.35);
+      border-radius: 20px; padding: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    }
+    .hero-video-card video { width: 100%; border-radius: 12px; display: block; background: #000; }
+    .video-caption { text-align: center; font-size: 13px; color: #93c5fd; margin-top: 10px; font-weight: 600; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .section-head .tag {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: #dbeafe; color: #1d4ed8; font-weight: 800; font-size: 12px; margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 16px; }
+
+    /* Interactive Demo Simulator */
+    .sim-wrap {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: start;
+    }
+    .sim-controls, .sim-device {
+      background: var(--card); border-radius: 22px; padding: 24px;
+      border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,.06);
+    }
+    .sim-controls h3 { margin: 0 0 12px; font-size: 19px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+      background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; color: #334155;
+    }
+    .chip.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .sim-device {
+      background: #0f172a; padding: 18px; border: 3px solid #334155;
+    }
+    .sim-screen {
+      background: #fff; border-radius: 18px; padding: 20px; min-height: 430px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sim-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sim-badge { background: #dbeafe; color: #1d4ed8; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; }
+    .sim-btn-stop { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .sim-btn-extra { background: #dcfce7; color: #15803d; border: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .sim-prompt {
+      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 20px 14px; text-align: center; font-size: 24px; font-weight: 800; margin: 14px 0 10px;
+    }
+    .sim-feedback {
+      border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; text-align: center;
+      margin-bottom: 10px; display: none;
+    }
+    .sim-feedback.err { display: block; background: #fee2e2; color: #b91c1c; }
+    .sim-feedback.hint { display: block; background: #fef3c7; color: #b45309; }
+    .sim-input-box {
+      background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px;
+      padding: 12px; text-align: center; font-size: 24px; font-weight: 800; color: #1e40af; margin-bottom: 10px;
+    }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key {
+      padding: 13px 6px; border-radius: 12px; border: none; font-size: 18px; font-weight: 800;
+      background: #e2e8f0; color: #0f172a; cursor: pointer;
+    }
+    .key:active { transform: scale(0.97); }
+    .key.del { background: #fee2e2; color: #b91c1c; }
+    .key.submit { background: #16a34a; color: #fff; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-btn {
+      padding: 15px 10px; border-radius: 14px; border: 2px solid #93c5fd;
+      background: #eff6ff; color: #0f172a; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .choice-btn:hover { background: #dbeafe; }
+
+    /* Feature cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 22px;
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(15,23,42,.04);
+    }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 12px; background: #eff6ff;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Screenshots */
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .shot { background: #fff; border-radius: 18px; padding: 10px; border: 1px solid var(--border); text-align: center; }
+    .shot img { width: 100%; border-radius: 12px; display: block; border: 1px solid #e2e8f0; }
+    .shot span { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #334155; }
+
+    /* Install Tabs */
+    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 11px 22px; border-radius: 999px; border: 2px solid #cbd5e1;
+      background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; color: #334155;
+    }
+    .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .step-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .step-box { background: #fff; border-radius: 18px; padding: 20px; border: 1px solid var(--border); }
+    .step-num {
+      display: inline-block; background: #1d4ed8; color: #fff; font-weight: 800; font-size: 12px;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .step-box h4 { margin: 0 0 6px; font-size: 17px; }
+    .step-box p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* CTA Footer */
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff; border-radius: 26px; padding: 44px 28px; text-align: center;
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 34px); }
+    .cta-box p { margin: 0 auto 24px; color: #cbd5e1; max-width: 620px; }
+    footer { text-align: center; padding: 28px 16px 40px; color: #64748b; font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .sim-wrap, .grid-3, .shots, .step-list, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <img src="assets/studytime_logo.png" alt="StudyTime Logo" />
+      <span>StudyTime</span>
+    </a>
+    <div class="nav-links">
+      <a href="#demo-thu">Chơi thử trực tiếp</a>
+      <a href="#tinh-nang">Tính năng & Ưu điểm</a>
+      <a href="#hinh-anh">Ảnh thực tế</a>
+      <a href="#cai-dat">Hướng dẫn cài đặt</a>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime-v1.2.0.apk">⬇️ Tải APK v1.2.0</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">ANDROID PHONE • TABLET • ANDROID TV  •  TIỂU HỌC (LỚP 1–5)</div>
+      <h1>Biến giờ xem máy thành động lực học tập tự giác</h1>
+      <p class="lead">
+        Hết cảnh giật máy hay quát mắng mỗi lần con xem YouTube quá giờ! Với <strong>StudyTime</strong>, hết giờ chơi là tự bật bài tập <strong>Toán, Tiếng Anh, Tiếng Việt & Khoa học</strong> — giải đúng mới mở chơi tiếp và tích Sao đổi quà.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime-v1.2.0.apk">
+          ⬇️ Tải StudyTime v1.2.0 (APK)
+        </a>
+        <a class="btn btn-outline" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime_HuongDanSuDung.pdf">
+          📖 Tải Sổ tay Hướng dẫn (PDF)
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>✅ Miễn phí 100%</span>
+        <span>🔒 Chạy Offline & Không quảng cáo</span>
+        <span>📺 1 APK cho Phone, Tablet & TV</span>
+        <span>🔑 PIN mặc định: 1234</span>
+      </div>
+    </div>
+    <div class="hero-video-card">
+      <video controls playsinline preload="metadata" poster="assets/demo_0_intro.png">
+        <source src="assets/StudyTime_Demo.mp4" type="video/mp4" />
+        Trình duyệt của bạn không hỗ trợ phát video MP4.
+      </video>
+      <div class="video-caption">▶ Xem video Demo thực tế: Cảnh báo 10s → Nhập sai gợi ý 15s → Nhập đúng +1 Sao</div>
+    </div>
+  </div>
+</header>
+
+<!-- INTERACTIVE LIVE SIMULATOR -->
+<section id="demo-thu">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">TRẢI NGHIỆM TRỰC TIẾP NGAY TRÊN WEB</div>
+      <h2>Bấm chơi thử màn hình khóa StudyTime</h2>
+      <p>Chọn lớp và môn học bên trái, rồi thử nhập <strong>sai 2 lần</strong> (xem cơ chế Gợi ý + khóa 15s chống bấm bừa), nhập <strong>đúng</strong> (cộng Sao) hoặc bấm nút đỏ <strong>Tắt hẳn (PIN: 1234)</strong>!</p>
+    </div>
+
+    <div class="sim-wrap">
+      <div class="sim-controls">
+        <h3>⚙️ Tùy chỉnh thử nghiệm</h3>
+        <div style="font-weight:700;font-size:14px;color:#334155;">Chọn Lớp Tiểu học:</div>
+        <div class="chip-group" id="grade-chips">
+          <button class="chip" data-grade="1">Lớp 1</button>
+          <button class="chip" data-grade="2">Lớp 2</button>
+          <button class="chip active" data-grade="3">Lớp 3</button>
+          <button class="chip" data-grade="4">Lớp 4</button>
+          <button class="chip" data-grade="5">Lớp 5</button>
+        </div>
+
+        <div style="font-weight:700;font-size:14px;color:#334155;">Chọn Môn học:</div>
+        <div class="chip-group" id="subject-chips">
+          <button class="chip active" data-subject="MATH">Toán (Bàn phím số)</button>
+          <button class="chip" data-subject="ENGLISH">Tiếng Anh</button>
+          <button class="chip" data-subject="GENERAL">Tiếng Việt & Khoa học</button>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="loadNewQuestion()">🔄 Đổi câu hỏi khác</button>
+
+        <div style="margin-top:18px;padding:14px;border-radius:14px;background:#fef3c7;color:#92400e;font-size:13px;">
+          <strong>⭐ Tổng sao bạn vừa kiếm được: <span id="star-count">0</span> Sao</strong><br/>
+          Mẹo test nhanh: Thử nhập sai 2 lần liên tiếp để xem hộp <em>Gợi ý + đếm ngược 15 giây</em>, hoặc bấm nút đỏ <strong>Tắt hẳn</strong> rồi nhập PIN <code>1234</code>!
+        </div>
+      </div>
+
+      <div class="sim-device">
+        <div class="sim-screen" id="sim-screen"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES & ADVANTAGES -->
+<section id="tinh-nang" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">TÍNH NĂNG & ƯU ĐIỂM NỔI BẬT</div>
+      <h2>Vì sao hàng trăm phụ huynh yêu thích StudyTime?</h2>
+      <p>Thiết kế riêng cho gia đình Việt Nam: vừa quản lý kỷ luật nhẹ nhàng, vừa siêu nhàn cho bố mẹ bận rộn.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>Kho 300+ câu hỏi đa môn (Lớp 1–5)</h3>
+        <p>Đầy đủ Toán (phép tính, toán đố, hình học, tìm x, vận tốc), 140+ từ vựng Tiếng Anh, Tiếng Việt (thành ngữ, chính tả), Tự nhiên – Khoa học & Lịch sử.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Càng chơi lâu, số câu càng tăng</h3>
+        <p>Lượt 1 chỉ cần giải 3 câu, chơi sang lượt 2 tự tăng 5 câu, lượt 3 tăng 7 câu (tối đa 15 câu). Giúp bé tự biết dừng đúng lúc mà không cần quát mắng.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Chống bấm bừa & Nút Tắt hẳn (PIN)</h3>
+        <p>Sai 2 lần liên tiếp sẽ hiện Gợi ý và khóa chờ 15 giây. Khi bố mẹ mượn máy chỉ cần bấm nút đỏ <strong>Tắt hẳn</strong> hoặc <strong>+15p</strong> nhập PIN 4 số.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Quét mã QR gửi đề từ điện thoại</h3>
+        <p>Không cần giật máy con để gõ! Bố mẹ dùng điện thoại (cùng Wi-Fi nhà) quét mã QR để dán nhanh danh sách câu hỏi, nạp 12 bộ ôn tập và chỉnh giờ/lớp cho TV & Tablet.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌙</div>
+        <h3>Nghỉ mắt 20-20-20 & Giờ đi ngủ</h3>
+        <p>Đếm ngược 20 giây nhắc bé nhìn ra xa trước khi làm bài. Tự động khóa màn hình dịu mắt vào ban đêm (VD: 21:30–07:00), không cho giải bài thức khuya.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📺</div>
+        <h3>1 APK cho Điện thoại, Tablet & Android TV</h3>
+        <p>Tự nhận diện thiết bị: hỗ trợ Whitelist app học tập không trừ giờ, tự chạy lại khi Restart máy, và điều khiển Remote TV viền sáng vàng rõ nét.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section id="hinh-anh">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">HÌNH ẢNH THỰC TẾ</div>
+      <h2>Giao diện thân thiện, sắc nét trên mọi màn hình</h2>
+    </div>
+    <div class="shots">
+      <div class="shot">
+        <img src="assets/raw_tablet_home.png" alt="Màn hình chính StudyTime" />
+        <span>Bảng điều khiển & Tích Sao</span>
+      </div>
+      <div class="shot">
+        <img src="assets/probe_40s.png" alt="Bài tập & Gợi ý chống bấm bừa" />
+        <span>Bài tập, Gợi ý 15s & Nút Tắt hẳn</span>
+      </div>
+      <div class="shot">
+        <img src="assets/step_success_star.png" alt="Chúc mừng cộng Sao" />
+        <span>Giải đúng nhận Sao & Mở khóa</span>
+      </div>
+      <div class="shot">
+        <img src="assets/raw_tablet_bedtime.png" alt="Chế độ Giờ đi ngủ" />
+        <span>Chế độ Giờ đi ngủ ban đêm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL GUIDE -->
+<section id="cai-dat" style="background:#fff;border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">CÀI ĐẶT TRONG 1 PHÚT</div>
+      <h2>Hướng dẫn cài đặt theo thiết bị</h2>
+      <p>Chọn thiết bị của bạn bên dưới (hoặc tải <a href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime_HuongDanSuDung.pdf" style="color:#1d4ed8;font-weight:700;text-decoration:underline;">Sổ tay PDF 8 trang có hình từng bước</a>).</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('phone', this)">📱 Điện thoại & Máy tính bảng Android</button>
+      <button class="tab-btn" onclick="showTab('tv', this)">📺 Android TV / Google TV</button>
+    </div>
+
+    <div id="tab-phone" class="step-list">
+      <div class="step-box">
+        <div class="step-num">BƯỚC 1</div>
+        <h4>Tải file StudyTime-v1.2.0.apk</h4>
+        <p>Bấm nút <strong>Tải APK v1.2.0</strong> ở đầu trang bằng trình duyệt Chrome trên điện thoại hoặc máy tính bảng Android (8.0 trở lên).</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 2</div>
+        <h4>Mở file & Bật 'Cho phép từ nguồn này'</h4>
+        <p>Vào <em>Quản lý tệp → Tải xuống (Download)</em>, chạm vào <code>StudyTime-v1.2.0.apk</code>. Nếu máy hỏi bảo mật, chọn <strong>Cài đặt</strong> và gạt bật <strong>Cho phép từ nguồn này</strong>.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 3</div>
+        <h4>Cấp đủ 3 quyền cần thiết</h4>
+        <p>Mở StudyTime, bấm nút <strong>Cấp quyền</strong> cho 3 mục: <em>Hiển thị trên ứng dụng khác</em>, <em>Thông báo nhắc giờ</em> và <em>Truy cập sử dụng</em> đến khi hiện tích xanh.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 4</div>
+        <h4>Mở Góc Phụ Huynh (PIN 1234) & Bắt đầu</h4>
+        <p>Nhập PIN mặc định <strong>1234</strong> (nên đổi PIN riêng), chọn Lớp 1–5, thời gian chơi, bật tăng dần số câu rồi bấm <strong>Bắt đầu giám sát</strong>!</p>
+      </div>
+    </div>
+
+    <div id="tab-tv" class="step-list" style="display:none;">
+      <div class="step-box">
+        <div class="step-num">BƯỚC 1</div>
+        <h4>Cài app 'Send Files to TV' (hoặc Downloader)</h4>
+        <p>Trên CH Play của cả điện thoại và TV, cài ứng dụng miễn phí <strong>Send Files to TV</strong> (cùng Wi-Fi nhà). Hoặc chép file APK vào USB cắm sau lưng TV.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 2</div>
+        <h4>Gửi file StudyTime-v1.2.0.apk sang TV & Cài</h4>
+        <p>Trên TV bấm <strong>RECEIVE</strong>, trên điện thoại bấm <strong>SEND</strong> chọn file <code>StudyTime-v1.2.0.apk</code>. Nhận xong bấm OK trên TV để cài đặt.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 3</div>
+        <h4>Mở Banner StudyTime ngoài màn hình chính TV</h4>
+        <p>Dùng phím mũi tên trên Remote TV (có viền sáng vàng nổi bật) để mở StudyTime, nhập PIN <strong>1234</strong>. App tự kích hoạt chế độ khóa TV ngay cả khi TV ẩn quyền Overlay.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">BƯỚC 4</div>
+        <h4>Quét mã QR điều khiển TV từ điện thoại</h4>
+        <p>Mở <em>Góc Phụ Huynh → Câu hỏi riêng → Tab Quét QR Điện thoại</em>: quét mã QR trên TV bằng điện thoại để chỉnh nhanh Lớp 1–5, giờ chơi & gửi đề lên TV khỏi bấm remote!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section>
+  <div class="container">
+    <div class="cta-box">
+      <h2>Sẵn sàng giúp con học vui mỗi ngày?</h2>
+      <p>Tải miễn phí StudyTime v1.2.0 (1 file APK duy nhất cho Điện thoại, Máy tính bảng & Android TV). Không quảng cáo, chạy offline hoàn toàn riêng tư cho gia đình.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn btn-green" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime-v1.2.0.apk">⬇️ Tải StudyTime v1.2.0 (APK)</a>
+        <a class="btn btn-light" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime_HuongDanSuDung.pdf">📖 Tải Hướng dẫn chi tiết (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 StudyTime • Ứng dụng quản lý thời gian & học tập Tiểu học (Lớp 1–5) cho Android Phone, Tablet & TV.
+</footer>
+
+<script>
+  const BANK = {
+    MATH: {
+      1: [
+        { p: "8 + 7 = ?", a: "15", h: "Đếm thêm 7 đơn vị bắt đầu từ 8 nhé!" },
+        { p: "16 - 9 = ?", a: "7", h: "Đếm lùi 9 đơn vị từ 16 nhé!" },
+        { p: "Lan có 6 cái kẹo, mẹ cho thêm 5 cái. Hỏi Lan có tất cả bao nhiêu cái kẹo?", a: "11", h: "Làm phép cộng: 6 + 5 nhé!" }
+      ],
+      2: [
+        { p: "38 + 27 = ?", a: "65", h: "8 + 7 = 15, viết 5 nhớ 1 sang hàng chục!" },
+        { p: "4 × 7 = ?", a: "28", h: "Ôn lại bảng nhân 4 nhé!" },
+        { p: "35 : 5 = ?", a: "7", h: "5 nhân mấy bằng 35 nhỉ?" }
+      ],
+      3: [
+        { p: "7 × 8 = ?", a: "56", h: "Nhớ mẹo: 5, 6, 7, 8 → 56 = 7 × 8!" },
+        { p: "72 : 9 = ?", a: "8", h: "9 nhân mấy bằng 72 nhỉ?" },
+        { p: "Hình vuông cạnh 6 cm có chu vi bao nhiêu cm?", a: "24", h: "Chu vi hình vuông = cạnh × 4 (6 × 4)." }
+      ],
+      4: [
+        { p: "Tìm x biết: x + 35 = 92", a: "57", h: "Lấy tổng trừ số hạng đã biết (92 - 35)." },
+        { p: "Trung bình cộng của 18 và 32 là bao nhiêu?", a: "25", h: "Tính (18 + 32) rồi chia 2 nhé!" },
+        { p: "Hình chữ nhật dài 9 cm, rộng 6 cm có diện tích bao nhiêu cm²?", a: "54", h: "Diện tích = dài × rộng (9 × 6)." }
+      ],
+      5: [
+        { p: "25% của 80 là bao nhiêu?", a: "20", h: "25% là một phần tư (80 : 4)." },
+        { p: "Đổi đơn vị: 3 km = ? m", a: "3000", h: "1 km = 1000 m nhé!" },
+        { p: "Xe đi 45 km/giờ trong 2 giờ được bao nhiêu km?", a: "90", h: "Quãng đường = Vận tốc × Thời gian (45 × 2)." }
+      ]
+    },
+    ENGLISH: {
+      1: [
+        { p: 'Từ "Apple" có nghĩa là gì?', a: "Quả táo", c: ["Quả táo", "Quả cam", "Con mèo", "Quyển sách"], h: "Chủ đề Trái cây." },
+        { p: '"Con mèo" trong tiếng Anh là gì?', a: "Cat", c: ["Cat", "Dog", "Bird", "Fish"], h: "Bắt đầu bằng chữ C." }
+      ],
+      2: [
+        { p: 'Từ "Elephant" có nghĩa là gì?', a: "Con voi", c: ["Con voi", "Con hổ", "Con thỏ", "Con rùa"], h: "Loài vật to lớn có chiếc vòi dài." },
+        { p: '"Bút chì" trong tiếng Anh là gì?', a: "Pencil", c: ["Pencil", "Ruler", "Chair", "Milk"], h: "Bắt đầu bằng chữ P." }
+      ],
+      3: [
+        { p: 'Từ "Library" có nghĩa là gì?', a: "Thư viện", c: ["Thư viện", "Nhà bếp", "Sân chơi", "Bệnh viện"], h: "Nơi có rất nhiều sách để đọc." },
+        { p: 'Từ trái nghĩa với "Fast" (Nhanh) là gì?', a: "Slow", c: ["Slow", "Hot", "Tall", "Happy"], h: "Nghĩa là chậm." }
+      ],
+      4: [
+        { p: 'Từ "Breakfast" có nghĩa là gì?', a: "Bữa sáng", c: ["Bữa sáng", "Bài tập", "Cuối tuần", "Ngọn núi"], h: "Bữa ăn đầu tiên trong ngày." },
+        { p: '"Phi công" trong tiếng Anh là gì?', a: "Pilot", c: ["Pilot", "Doctor", "Farmer", "Teacher"], h: "Người lái máy bay." }
+      ],
+      5: [
+        { p: 'Từ "Environment" có nghĩa là gì?', a: "Môi trường", c: ["Môi trường", "Điện năng", "Nhiệt độ", "Kiến thức"], h: "Chủ đề Khoa học." },
+        { p: '"Phi hành gia" trong tiếng Anh là gì?', a: "Astronaut", c: ["Astronaut", "Scientist", "Engineer", "Architect"], h: "Người bay vào vũ trụ." }
+      ]
+    },
+    GENERAL: {
+      1: [
+        { p: "Đèn giao thông màu ĐỎ báo hiệu điều gì?", a: "Dừng lại", c: ["Dừng lại", "Đi nhanh lên", "Rẽ phải", "Bấm còi"], h: "Mọi xe đều phải đứng yên." },
+        { p: "Mặt Trời mọc ở hướng nào mỗi sáng?", a: "Hướng Đông", c: ["Hướng Đông", "Hướng Tây", "Hướng Nam", "Hướng Bắc"], h: "Đông mọc, Tây lặn." }
+      ],
+      2: [
+        { p: 'Từ nào trái nghĩa với "chăm chỉ"?', a: "Lười biếng", c: ["Lười biếng", "Siêng năng", "Cần cù", "Giỏi giang"], h: "Không chịu học hành làm việc." },
+        { p: "Ngày Quốc tế Thiếu nhi là ngày nào?", a: "1 tháng 6", c: ["1 tháng 6", "20 tháng 11", "8 tháng 3", "2 tháng 9"], h: "Rơi vào đầu tháng 6." }
+      ],
+      3: [
+        { p: 'Điền từ: "Có công mài sắt, có ngày nên ..."', a: "Kim", c: ["Kim", "Dao", "Kéo", "Vàng"], h: "Vật nhỏ nhọn dùng khâu áo." },
+        { p: "Nước sôi ở nhiệt độ bao nhiêu độ C?", a: "100°C", c: ["100°C", "0°C", "50°C", "200°C"], h: "Bằng một trăm độ C." }
+      ],
+      4: [
+        { p: "Đỉnh núi cao nhất Việt Nam tên là gì?", a: "Phan-xi-păng", c: ["Phan-xi-păng", "Bà Đen", "Bạch Mã", "Lang Biang"], h: "Nóc nhà Đông Dương ở Lào Cai." },
+        { p: "Hành tinh nào gần Mặt Trời nhất?", a: "Sao Thủy", c: ["Sao Thủy", "Trái Đất", "Sao Hỏa", "Sao Mộc"], h: "Thủy – Kim – Trái Đất – Hỏa..." }
+      ],
+      5: [
+        { p: "Khí nào chiếm tỷ lệ nhiều nhất trong không khí?", a: "Khí Ni-tơ", c: ["Khí Ni-tơ", "Khí Ô-xy", "Khí Các-bô-níc", "Hơi nước"], h: "Chiếm tới 78% không khí." },
+        { p: "Châu lục nào có diện tích lớn nhất Trái Đất?", a: "Châu Á", c: ["Châu Á", "Châu Âu", "Châu Phi", "Châu Úc"], h: "Việt Nam nằm ở châu lục này." }
+      ]
+    }
+  };
+
+  let curGrade = 3, curSubject = "MATH", curQ = null, qIdx = 0;
+  let inputVal = "", wrongStreak = 0, cooldownSec = 0, cooldownTimer = null;
+  let stars = 0, mode = "QUIZ", pinVal = "";
+
+  document.querySelectorAll("#grade-chips .chip").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#grade-chips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curGrade = Number(btn.dataset.grade);
+      loadNewQuestion();
+    };
+  });
+  document.querySelectorAll("#subject-chips .chip").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#subject-chips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curSubject = btn.dataset.subject;
+      loadNewQuestion();
+    };
+  });
+
+  function clearCd() {
+    if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+    cooldownSec = 0;
+  }
+
+  function loadNewQuestion() {
+    clearCd();
+    mode = "QUIZ";
+    inputVal = "";
+    wrongStreak = 0;
+    const list = BANK[curSubject][curGrade];
+    curQ = list[qIdx % list.length];
+    qIdx++;
+    renderSim();
+  }
+
+  function handleWrong(msg) {
+    wrongStreak++;
+    const fb = document.getElementById("sim-fb");
+    if (!fb) return;
+    if (wrongStreak >= 2) {
+      cooldownSec = 15;
+      fb.className = "sim-feedback hint";
+      fb.textContent = `Gợi ý: ${curQ.h} — Hãy suy nghĩ kỹ và thử lại sau ${cooldownSec}s!`;
+      cooldownTimer = setInterval(() => {
+        cooldownSec--;
+        if (cooldownSec <= 0) {
+          clearCd();
+          wrongStreak = 0;
+          fb.textContent = `Gợi ý: ${curQ.h} — Bé thử trả lời lại nào!`;
+        } else {
+          fb.textContent = `Gợi ý: ${curQ.h} — Hãy suy nghĩ kỹ và thử lại sau ${cooldownSec}s!`;
+        }
+      }, 1000);
+    } else {
+      fb.className = "sim-feedback err";
+      fb.textContent = msg;
+    }
+  }
+
+  function handleCorrect() {
+    clearCd();
+    stars++;
+    document.getElementById("star-count").textContent = stars;
+    mode = "SUCCESS";
+    renderSim();
+  }
+
+  function pressKey(k) {
+    if (cooldownSec > 0) return;
+    if (k === "DEL") {
+      inputVal = inputVal.slice(0, -1);
+      document.getElementById("sim-in").textContent = inputVal || "Nhập đáp án...";
+    } else if (k === "OK") {
+      if (!inputVal) return;
+      if (inputVal === curQ.a) handleCorrect();
+      else {
+        inputVal = "";
+        document.getElementById("sim-in").textContent = "Nhập đáp án...";
+        handleWrong("Chưa đúng rồi, bé tính lại cẩn thận nhé! (Thử sai thêm 1 lần để xem Gợi ý + khóa 15s)");
+      }
+    } else if (inputVal.length < 6) {
+      inputVal += k;
+      document.getElementById("sim-in").textContent = inputVal;
+    }
+  }
+
+  function pickChoice(val) {
+    if (cooldownSec > 0) return;
+    if (val === curQ.a) handleCorrect();
+    else handleWrong("Chưa đúng rồi! Bé chọn lại đáp án khác nhé.");
+  }
+
+  function openPin() {
+    clearCd();
+    mode = "PIN";
+    pinVal = "";
+    renderSim();
+  }
+
+  function pressPin(k) {
+    if (k === "BACK") { mode = "QUIZ"; renderSim(); return; }
+    if (k === "DEL") { pinVal = pinVal.slice(0, -1); }
+    else if (pinVal.length < 4) { pinVal += k; }
+    const disp = document.getElementById("pin-disp");
+    if (disp) disp.textContent = "●".repeat(pinVal.length) + "○".repeat(4 - pinVal.length);
+    if (pinVal.length === 4) {
+      if (pinVal === "1234") {
+        mode = "STOPPED";
+        renderSim();
+      } else {
+        pinVal = "";
+        if (disp) disp.textContent = "○○○○";
+        const err = document.getElementById("pin-err");
+        if (err) err.textContent = "Sai mã PIN! (PIN mặc định thử nghiệm là 1234)";
+      }
+    }
+  }
+
+  function renderSim() {
+    const el = document.getElementById("sim-screen");
+    const labelMap = { MATH: `Toán Lớp ${curGrade}`, ENGLISH: `Tiếng Anh Lớp ${curGrade}`, GENERAL: `Kiến thức Lớp ${curGrade}` };
+
+    if (mode === "SUCCESS") {
+      el.innerHTML = `
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:48px;">🎉 ⭐ 🎉</div>
+          <h3 style="color:#15803d;font-size:24px;margin:10px 0 6px;">Xuất sắc! Bé đã hoàn thành thử thách!</h3>
+          <p style="color:#475569;margin:0 0 20px;">Bé nhận được +1 Sao thưởng (Tổng: ${stars} ⭐).</p>
+          <button class="btn btn-green" style="width:100%;" onclick="loadNewQuestion()">Mở khóa & Thử câu tiếp theo</button>
+        </div>`;
+      return;
+    }
+
+    if (mode === "STOPPED") {
+      el.innerHTML = `
+        <div style="text-align:center;margin:auto 0;">
+          <div style="font-size:46px;">🔓</div>
+          <h3 style="color:#1d4ed8;font-size:22px;margin:10px 0 6px;">Đã TẮT HẲN giám sát!</h3>
+          <p style="color:#475569;margin:0 0 20px;">Phụ huynh đã nhập đúng mã PIN 1234 và có thể dùng máy thoải mái.</p>
+          <button class="btn btn-primary" style="width:100%;" onclick="loadNewQuestion()">Quay lại thử bài tập</button>
+        </div>`;
+      return;
+    }
+
+    if (mode === "PIN") {
+      el.innerHTML = `
+        <div>
+          <h3 style="text-align:center;color:#dc2626;margin:4px 0 8px;">Nhập PIN để TẮT HẲN giám sát</h3>
+          <div id="pin-disp" style="text-align:center;font-size:32px;color:#1d4ed8;letter-spacing:6px;margin:8px 0;">○○○○</div>
+          <div id="pin-err" style="text-align:center;color:#b91c1c;font-size:13px;min-height:20px;margin-bottom:8px;">(Nhập 1234 để thử tắt hẳn)</div>
+          <div class="keypad">
+            ${["1","2","3","4","5","6","7","8","9"].map(d => `<button class="key" onclick="pressPin('${d}')">${d}</button>`).join("")}
+            <button class="key" style="font-size:14px;" onclick="pressPin('BACK')">Quay lại</button>
+            <button class="key" onclick="pressPin('0')">0</button>
+            <button class="key del" style="font-size:15px;" onclick="pressPin('DEL')">Xóa</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const controlsHtml = curSubject === "MATH"
+      ? `
+        <div class="sim-input-box" id="sim-in">Nhập đáp án...</div>
+        <div class="keypad">
+          ${["1","2","3","4","5","6","7","8","9"].map(d => `<button class="key" onclick="pressKey('${d}')">${d}</button>`).join("")}
+          <button class="key del" onclick="pressKey('DEL')">Xóa</button>
+          <button class="key" onclick="pressKey('0')">0</button>
+          <button class="key submit" onclick="pressKey('OK')">Nộp bài</button>
+        </div>`
+      : `
+        <div class="choices">
+          ${curQ.c.map(opt => `<button class="choice-btn" onclick="pickChoice('${opt.replace(/'/g,"\\'")}')">${opt}</button>`).join("")}
+        </div>`;
+
+    el.innerHTML = `
+      <div>
+        <div class="sim-top">
+          <span class="sim-badge">${labelMap[curSubject]} • Lượt 1</span>
+          <div style="display:flex;gap:6px;">
+            <button class="sim-btn-extra" onclick="openPin()">+15p</button>
+            <button class="sim-btn-stop" onclick="openPin()">Tắt hẳn</button>
+          </div>
+        </div>
+        <div class="sim-prompt">${curQ.p}</div>
+        <div id="sim-fb" class="sim-feedback"></div>
+      </div>
+      <div>${controlsHtml}</div>`;
+  }
+
+  function showTab(tab, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-phone").style.display = tab === "phone" ? "grid" : "none";
+    document.getElementById("tab-tv").style.display = tab === "tv" ? "grid" : "none";
+  }
+
+  loadNewQuestion();
+</script>
+</body>
+</html>
