@@ -320,6 +320,21 @@
     .step-box h4 { margin: 0 0 6px; font-size: 17px; }
     .step-box p { margin: 0; font-size: 14px; color: var(--muted); }
 
+    /* FAQ */
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; box-shadow: 0 3px 10px rgba(15,23,42,.04);
+    }
+    .faq-item summary {
+      font-weight: 800; font-size: 16px; color: var(--ink); cursor: pointer;
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 22px; color: var(--primary); font-weight: 800; line-height: 1; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+
     /* CTA Footer */
     .cta-box {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
@@ -348,7 +363,8 @@
       <a href="#demo-thu">Dùng thử chi tiết</a>
       <a href="#tinh-nang">Tính năng & Ưu điểm</a>
       <a href="#hinh-anh">Ảnh thực tế</a>
-      <a href="#cai-dat">Hướng dẫn cài đặt</a>
+      <a href="#cai-dat">Cài đặt</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
     </div>
     <a class="btn btn-primary" href="https://github.com/thanghust/StudyTime-Download/releases/latest/download/StudyTime-v1.2.0.apk">⬇️ Tải APK v1.2.0</a>
   </div>
@@ -580,6 +596,49 @@
         <h4>Quét mã QR điều khiển TV từ điện thoại</h4>
         <p>Mở <em>Góc Phụ Huynh → Câu hỏi riêng → Tab Quét QR Điện thoại</em>: quét mã QR trên TV bằng điện thoại để chỉnh nhanh Lớp 1–5, giờ chơi & gửi đề lên TV khỏi bấm remote!</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="hoi-dap">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">CÂU HỎI THƯỜNG GẶP (FAQ)</div>
+      <h2>Giải đáp những tình huống thực tế bố mẹ hay lo nhất</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>🔌 Nếu con tắt TV, rút hẳn phích điện hoặc khởi động lại máy thì có bị reset thời gian không?</summary>
+        <p>
+          <strong>KHÔNG!</strong> Toàn bộ trạng thái (thời gian chơi còn lại, trạng thái đang bị khóa làm bài, số lượt chơi trong ngày và số Sao) đều được lưu xuống bộ nhớ trong mỗi 10 giây (và lưu ngay lập tức khi khóa bài). Khi bật lại TV/Tablet, <strong>StudyTime tự khởi chạy ngầm</strong> và đếm tiếp từ đúng số phút còn lại — nếu bé rút điện lúc đang hiện bài tập thì bật lên sẽ <strong>khóa lại bắt giải tiếp ngay</strong>.<br/>
+          <em>Mẹo trên một số dòng TV (Sony/TCL/Xiaomi):</em> Vào <strong>Cài đặt TV → Ứng dụng → StudyTime → Tối ưu hóa pin</strong> chọn <strong>Không tối ưu hóa (Cho phép chạy nền)</strong> để hệ thống không chặn tự khởi chạy sau khi rút điện.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>🤖 Bé có thoát ra ngoài để hỏi ChatGPT hay Google tra đáp án được không?</summary>
+        <p>
+          <strong>KHÔNG!</strong> Khi đến giờ làm bài tập, StudyTime khóa toàn màn hình đè lên ứng dụng đang mở và chặn nút Quay lại / Home / Đổi ứng dụng. Nếu bé cố tình bấm bừa sai 2 lần liên tiếp, app sẽ hiện Gợi ý tư duy và khóa chờ 15 giây mới cho bấm tiếp.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>🔑 Bố mẹ mượn máy để dùng thì làm sao tắt nhanh mà không phải ngồi giải bài?</summary>
+        <p>
+          Ngay góc trên màn hình khóa luôn có sẵn 2 nút tiện lợi cho phụ huynh: nút xanh <strong>+15p</strong> (cho thêm 15 phút) và nút đỏ <strong>Tắt hẳn</strong>. Bố mẹ chỉ cần bấm vào và nhập <strong>mã PIN 4 số</strong> (mặc định là <code>1234</code>, có thể đổi trong Góc Phụ Huynh).
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>📚 Bé học Duolingo, VioEdu trên máy thì có bị trừ giờ chơi không?</summary>
+        <p>
+          <strong>KHÔNG!</strong> Trong Góc Phụ Huynh có mục <strong>App học tập (Whitelist)</strong>. Bố mẹ chỉ cần tích chọn các ứng dụng học tập của bé — khi bé mở những app đó, đồng hồ StudyTime sẽ tự động tạm dừng, không trừ giờ chơi.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>💰 StudyTime có mất phí, chứa quảng cáo hay thu thập dữ liệu gia đình không?</summary>
+        <p>
+          <strong>Miễn phí 100%, không quảng cáo và chạy hoàn toàn Offline</strong> ngay trên thiết bị. Tính năng quét mã QR chỉ chạy trong mạng Wi-Fi nội bộ gia đình nên hoàn toàn riêng tư và an toàn cho trẻ nhỏ.
+        </p>
+      </details>
     </div>
   </div>
 </section>
